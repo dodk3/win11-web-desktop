@@ -48,6 +48,16 @@
 - 窗口里是真实安卓画面，鼠标点击等于手指点击，可像 PC 应用一样缩放、最大化、换窗口。
 
 
+## 远程真机（推荐的真实方案）
+
+桌面「远程真机」窗口用于接一台真实设备，画面来自真机而不是模拟：
+
+- **Windows 电脑**：TightVNC + websockify/noVNC，再用 cloudflared 或 Tailscale Funnel 映射成 https，把 `vnc.html?autoconnect=1&resize=scale` 地址填进窗口即可嵌入。
+- **安卓手机**：`npx ws-scrcpy` 起网页投屏，同样用 https 隧道接入。
+- **RustDesk / ToDesk**：直接客户端连主机，最稳，但不嵌入网页。
+
+详细命令见仓库根目录 `远程真机接入指南.md`。
+
 ## 说明
 
 - 纯前端实现，保存在浏览器 localStorage 的设置与文件仅存在于本机浏览器。

@@ -742,6 +742,39 @@ body.faded{filter:brightness(.6)}
   .mc-send{width:58px}
 }
 
+
+/* ===== 远程真机 ===== */
+.rd-root{height:100%;display:flex;flex-direction:column;background:var(--panel-solid)}
+.rd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--card-stroke);background:var(--card)}
+.rd-app{display:flex;align-items:center;gap:10px;min-width:0}
+.rd-app b{font-size:13px;display:block}
+.rd-app small{font-size:10.5px;color:var(--sub)}
+.rd-acts{display:flex;gap:8px}
+.rd-acts .btn{padding:5px 12px;font-size:12px}
+.rd-view{flex:1;min-height:0;position:relative;background:#000;overflow:hidden}
+.rd-view iframe{display:block}
+.rd-tip{position:absolute;left:10px;right:10px;bottom:10px;font-size:11px;color:#cfe3ff;background:rgba(0,0,0,.55);border:1px solid rgba(120,180,255,.2);padding:7px 10px;border-radius:6px}
+.rd-foot{padding:6px 14px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--card-stroke);background:var(--card);display:flex;gap:6px;align-items:center}
+.rd-setup{height:100%;overflow:auto;padding:20px 24px}
+.rd-setup h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rd-setup p{font-size:12.5px;color:var(--sub);line-height:1.8}
+.rd-tabs{display:flex;gap:8px;margin:12px 0}
+.rd-tab{border:1px solid var(--card-stroke);background:var(--card);color:var(--text);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer}
+.rd-tab.on{background:var(--accent);border-color:transparent;color:#fff}
+.rd-pane{font-size:12.5px;line-height:2;color:var(--text);background:var(--card);border:1px solid var(--card-stroke);border-radius:8px;padding:12px 18px}
+.rd-pane ol{margin:0 0 0 16px}
+.rd-pane code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(120,120,120,.18);padding:2px 5px;border-radius:4px;word-break:break-all}
+.rd-form{display:flex;gap:8px;margin:12px 0 8px}
+.rd-form input{flex:1;min-width:0;height:34px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 10px;font-size:12px;outline:0}
+.rd-form .btn{padding:0 14px}
+.rd-hint{font-size:11px;color:var(--sub);opacity:.86}
+@media (max-width:700px){
+  .rd-root{min-width:0}
+  .rd-setup{padding:12px 14px}
+  .rd-form{flex-direction:column}
+  .rd-tabs{flex-wrap:wrap}
+}
+
 /* ===== APK 安装器 / 安卓云真机 ===== */
 .ak-root{height:100%;display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--panel-solid);overflow:auto}
 .ak-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1000,6 +1033,7 @@ html,body{overscroll-behavior:none;background:#000}
 const I = (() => {
   const W = '#fff';
   const set = {
+    remote: `<svg viewBox="0 0 24 24"><rect x="2.4" y="3.6" width="19.2" height="12.6" rx="1.8" fill="#1b2a3a" stroke="#4cc2ff" stroke-width="1"/><rect x="4" y="5.2" width="16" height="9.4" rx="1" fill="#0c566f"/><path d="M7 14.2c1.2-2.6 3-3.9 5-3.9s3.8 1.3 5 3.9" stroke="#7ef0d0" stroke-width="1.2" fill="none"/><circle cx="12" cy="14.4" r=".8" fill="#7ef0d0"/><path d="M8.6 20.4h6.8M12 16.2v4.2" stroke="#9fb2c4" stroke-width="1.3"/></svg>`,
     apk: `<svg viewBox="0 0 24 24"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="3" fill="#3ddc84"/><path d="M7.2 10.2h9.6v7.2H7.2z" fill="#0b3d24" opacity=".18"/><path d="M8 10h8M8.6 6.6l-1-1.8M15.4 6.6l1-1.8" stroke="#0b3d24" stroke-width="1.2"/><circle cx="9.4" cy="7.8" r=".9" fill="#0b3d24"/><circle cx="14.6" cy="7.8" r=".9" fill="#0b3d24"/><path d="M6.4 10.2h11.2v1.4H6.4z" fill="#0b3d24" opacity=".34"/></svg>`,
     start: `<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="13.1" y="2.5" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="2.5" y="13.1" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="13.1" y="13.1" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/></svg>`,
     search: `<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l5.2 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
@@ -1725,6 +1759,7 @@ function buildDesktopIcons() {
     { n: '应用中心', i: 'appcenter', app: 'appcenter' },
     { n: '我的文档', i: 'folder', loc: '文档' },
     { n: 'APK 安装器', i: 'apk', app: 'apkinstaller' },
+    { n: '远程真机', i: 'remote', app: 'remote' },
   ];
   const apkItems = (typeof apkDeskItems === 'function' ? apkDeskItems() : []);
   const third = (typeof INSTALLED !== 'undefined' ? INSTALLED : []).map(id => {
@@ -3754,6 +3789,97 @@ function runApk(id) { createWindow('apk:' + id, { title: (apkFind(id) || {}).nam
 /* ---------- 注册 ---------- */
 APK_APPS.forEach(apkRegister);
 APPS.apkinstaller = { name: 'APK 安装器', icon: 'apk', w: 940, h: 640, mount: mountApkInstaller };
+
+</script>
+<script>
+/* ================= 远程真机（真 Windows / 真安卓 串流接入） ================= */
+const RD_KEY = 'win11.remote.v1';
+let RD = { url: '', name: '远程电脑', kind: 'win' };
+try { Object.assign(RD, JSON.parse(localStorage.getItem(RD_KEY) || '{}')); } catch (e) { }
+function saveRD() { try { localStorage.setItem(RD_KEY, JSON.stringify(RD)); } catch (e) { } }
+
+function rdURL() {
+  let u = (RD.url || '').trim();
+  if (!u) return '';
+  if (u.startsWith('http://')) u = 'https://' + u.slice(7); // https 页面不能嵌 http
+  return u;
+}
+
+function mountRemote(body, W) {
+  body.innerHTML = `<div class="rd-root">
+    <div class="rd-top">
+      <div class="rd-app">${I('remote', 26)}<div><b>${RD.name || '远程电脑'}</b><small id="rdSub">${RD.url ? '已配置连接地址' : '尚未连接任何主机'}</small></div></div>
+      <div class="rd-acts">
+        <button class="btn" id="rdCfg">${RD.url ? '更换地址' : '设置地址'}</button>
+        <button class="btn" id="rdOpen" ${RD.url ? '' : 'disabled'}>新窗口打开</button>
+      </div>
+    </div>
+    <div class="rd-view" id="rdView"></div>
+    <div class="rd-foot">${I('info', 13)} 画面来自你的真实主机（Windows 桌面 / 安卓屏幕），鼠标键盘直接操作那台设备，与当前设备系统互相隔离。</div>
+  </div>`;
+
+  const view = $('#rdView', body);
+  function paint() {
+    const u = rdURL();
+    if (u) {
+      view.innerHTML = `<iframe src="${u}" allow="fullscreen; clipboard-read; clipboard-write; autoplay; gamepad" style="width:100%;height:100%;border:0;background:#000"></iframe>
+        <div class="rd-tip">若一直黑屏：主机未启动串流服务、地址需要登录、或该地址禁止被嵌入，点右上角「新窗口打开」。</div>`;
+    } else {
+      view.innerHTML = `<div class="rd-setup">
+        <h3>${I('remote', 34)} 接一台真机进来</h3>
+        <p>这个窗口不模拟任何东西：它显示的是另一台真实设备的屏幕。选一种你手上有的主机。</p>
+        <div class="rd-tabs"><button class="rd-tab on" data-k="win">Windows 电脑</button><button class="rd-tab" data-k="android">安卓手机</button><button class="rd-tab" data-k="client">RustDesk / ToDesk</button></div>
+        <div class="rd-pane" id="rdPane"></div>
+        <div class="rd-form"><input id="rdUrl" placeholder="粘贴 https 串流地址，例如 https://xxx.trycloudflare.com/vnc.html?autoconnect=1&resize=scale">
+          <button class="btn pri" id="rdSave">保存并连接</button></div>
+        <p class="rd-hint">必须 https：本站是 https，浏览器会拦截 http 画面。没有公网就用 Cloudflare Tunnel / Tailscale Funnel 把本机端口映射成 https。</p>
+      </div>`;
+      paintPane('win');
+      $$('.rd-tab', body).forEach(t => t.onclick = () => {
+        $$('.rd-tab', body).forEach(x => x.classList.toggle('on', x === t));
+        paintPane(t.dataset.k);
+      });
+      $('#rdSave', body).onclick = () => {
+        const v = $('#rdUrl', body).value.trim();
+        if (!/^(https?:\/\/)/i.test(v)) { toast('地址无效', '请粘贴 https 开头的串流地址', 'info'); return; }
+        RD.url = v; saveRD(); paint(); toast('已保存', '正在连接远程主机', 'check', 2600);
+      };
+    }
+    $('#rdCfg', body).onclick = () => { RD.url = ''; saveRD(); paint(); };
+    $('#rdOpen', body).onclick = () => { const u2 = rdURL(); if (u2) window.open(u2, '_blank'); };
+    const sub = $('#rdSub', body);
+    if (sub) sub.textContent = rdURL() ? '已配置 · ' + (() => { try { return new URL(rdURL()).host; } catch (e) { return '远程主机'; } })() : '尚未连接任何主机';
+  }
+
+  function paintPane(k) {
+    const pane = $('#rdPane', body); if (!pane) return;
+    const html = {
+      win: `<ol>
+        <li><b>主机</b>：Windows 10/11 电脑，装 <b>TightVNC</b>（或 RealVNC）并设访问密码，端口 5900。</li>
+        <li><b>网页客户端</b>：主机装 Python 后执行 <code>pip install websockify</code>，下载 noVNC 解压，运行<br><code>websockify --web noVNC 6080 127.0.0.1:5900</code></li>
+        <li><b>映射成 https</b>：主机装 cloudflared，执行 <code>cloudflared tunnel --url http://localhost:6080</code>，得到 <code>https://xxx.trycloudflare.com</code>。</li>
+        <li><b>填地址</b>：<code>https://xxx.trycloudflare.com/vnc.html?autoconnect=1&resize=scale&password=你的VNC密码</code></li>
+      </ol>
+      <p class="rd-hint">更省事的替代：Windows 专业版直接开「远程桌面」，平板装微软 Remote Desktop（原生 App，最稳，但不在这个网页里）。</p>`,
+      android: `<ol>
+        <li><b>手机</b>：开启开发者模式 + USB 调试（或无线调试）。</li>
+        <li><b>电脑侧</b>：装 Node.js，执行 <code>npx ws-scrcpy</code>（开源网页版 scrcpy，浏览器里显示并控制手机）。</li>
+        <li>浏览器打开 <code>http://localhost:8000</code>，用 cloudflared 映射成 https 后粘进这里。</li>
+      </ol>
+      <p class="rd-hint">临时演示也可以直接用 scrcpy 桌面客户端，延迟最低，但只在那台电脑上可见。</p>`,
+      client: `<ol>
+        <li>主机装 <b>RustDesk</b>（免费开源）或 ToDesk，记下 <b>ID 与临时密码</b>。</li>
+        <li>在当前设备装同名 App，输入 ID 连接——那是完整真机画面，不经过浏览器。</li>
+        <li>这种方式最稳、能传声音和文件；缺点是不能嵌进这个桌面窗口。</li>
+      </ol>
+      <p class="rd-hint">如果只求「能用真微信/QQ」，RustDesk 到一台 Windows 电脑是最省事的答案。</p>`
+    }[k];
+    pane.innerHTML = html;
+  }
+  paint();
+}
+
+APPS.remote = { name: '远程真机', icon: 'remote', w: 1040, h: 700, mount: mountRemote };
 
 </script>
 <script>
