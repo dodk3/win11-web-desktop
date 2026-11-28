@@ -545,6 +545,145 @@ body.faded{filter:brightness(.6)}
   .wg-photos div{height:56px}
 }
 
+/* ===== 应用中心 ===== */
+.ac-root{height:100%;display:flex;flex-direction:column;background:var(--panel-solid);overflow:hidden}
+.ac-top{display:flex;align-items:center;gap:14px;padding:16px 20px 10px}
+.ac-title{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.ac-title b{font-size:15px;display:block}
+.ac-title small{font-size:11px;color:var(--sub)}
+.ac-search{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:16px;background:var(--card);border:1px solid var(--card-stroke);width:240px}
+.ac-search input{border:0;background:transparent;outline:0;color:var(--text);font-size:12px;width:100%}
+.ac-tabs{display:flex;gap:6px;padding:4px 20px 10px;flex-wrap:wrap}
+.ac-tab{border:0;background:transparent;color:var(--sub);font-size:12.5px;padding:5px 12px;border-radius:14px;cursor:pointer}
+.ac-tab:hover{background:var(--card)}
+.ac-tab.on{background:var(--accent);color:#fff}
+.ac-hero{margin:0 20px 12px;padding:18px 22px;border-radius:10px;background:linear-gradient(120deg,rgba(15,108,189,.18),rgba(76,194,255,.10));border:1px solid var(--card-stroke);display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.ac-hero-tx{flex:1;min-width:0}
+.ac-hero-tx h2{margin:0 0 6px;font-size:17px}
+.ac-hero-tx p{margin:0;font-size:12px;color:var(--sub);line-height:1.6}
+.ac-hero-ico{opacity:.55}
+.ac-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:0 20px 16px;align-content:start;grid-auto-rows:max-content}
+.ac-card{position:relative;display:flex;gap:12px;padding:14px;border-radius:9px;background:var(--card);border:1px solid var(--card-stroke);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.ac-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.ac-ico{flex:0 0 auto}
+.ac-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ac-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-sub{font-size:11px;color:var(--sub)}
+.ac-desc{font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.ac-tags span{font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(120,160,220,.14);color:var(--sub)}
+.ac-acts{display:flex;flex-direction:column;gap:6px;justify-content:center;flex:0 0 auto}
+.ac-acts .btn{padding:5px 12px;font-size:11.5px;min-width:74px}
+.ac-remove{color:var(--sub)}
+.ac-dl{padding:4px 10px!important;font-size:11px!important}
+.ac-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent}
+.ac-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.ac-empty{padding:40px;text-align:center;color:var(--sub);font-size:12.5px}
+.ac-foot{padding:8px 20px;border-top:1px solid var(--card-stroke);font-size:11px;color:var(--sub)}
+.ac-foot b{color:var(--text)}
+
+/* ===== 网易云音乐 ===== */
+.ne-root{height:100%;display:flex;background:#18181c;color:#e8e8ee;overflow:hidden}
+.ne-side{width:200px;flex:0 0 auto;background:#111114;border-right:1px solid #26262c;display:flex;flex-direction:column;padding:12px 0;overflow:hidden}
+.ne-logo{display:flex;align-items:center;gap:8px;padding:2px 14px 12px;font-size:13px}
+.ne-nav{padding:0 6px}
+.ne-ni{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;font-size:12px;color:#a8a8b6;cursor:pointer}
+.ne-ni:hover{background:#1d1d22;color:#fff}
+.ne-ni.on{background:#2a1a1c;color:#ff5a5a}
+.ne-playlist{padding:14px 14px 0;font-size:11px;color:#7d7d8a;line-height:1.9;overflow:hidden}
+.ne-playlist b{display:block;color:#9b9ba8;font-size:11px;margin-bottom:6px}
+.ne-playlist div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ne-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.ne-top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #222228}
+.ne-back{color:#8a8a98;cursor:pointer}
+.ne-search{flex:1;display:flex;align-items:center;gap:8px;height:28px;border-radius:14px;background:#232329;padding:0 12px}
+.ne-search input{flex:1;border:0;background:transparent;outline:0;color:#ddd;font-size:11.5px}
+.ne-user{width:26px;height:26px;border-radius:50%;background:#ff5a5a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ne-body{flex:1;overflow:auto;padding:16px 20px 8px}
+.ne-h1{font-size:14px;margin:4px 0 10px;display:flex;align-items:center;justify-content:space-between}
+.ne-h1 span{font-size:11px;color:#7d7d8a;font-weight:400}
+.ne-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.ne-card{cursor:pointer;min-width:0}
+.ne-cover{position:relative;aspect-ratio:1/1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.ne-playdot{position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:10px;opacity:0;transition:.2s}
+.ne-card:hover .ne-playdot{opacity:1}
+.ne-cname{font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ne-cby{font-size:10.5px;color:#7d7d8a;margin-top:2px}
+.ne-rank{border-radius:8px;overflow:hidden;background:#1e1e24}
+.ne-row{display:flex;align-items:center;gap:12px;padding:9px 14px;font-size:12px;cursor:pointer;border-bottom:1px solid #232329}
+.ne-row:hover{background:#26262e}
+.ne-row.on{background:#2a1a1c}
+.ne-no{color:#6f6f7c;width:20px;font-size:11px}
+.ne-rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ne-ra{color:#8a8a98;font-size:11px;width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ne-rl{color:#6f6f7c;font-size:11px}
+.ne-rp{color:#ff5a5a;font-size:11px}
+.ne-tip{margin:14px 0 6px;font-size:10.5px;color:#6f6f7c}
+.ne-player{display:flex;align-items:center;gap:16px;padding:8px 16px;border-top:1px solid #222228;background:#141418;height:76px;flex:0 0 auto}
+.ne-now{display:flex;align-items:center;gap:10px;width:34%;min-width:0}
+.ne-pcover{width:46px;height:46px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.ne-ptx{min-width:0}
+.ne-ptitle{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ne-part{font-size:10.5px;color:#8a8a98}
+.ne-like{color:#8a8a98;margin-left:6px;cursor:pointer}
+.ne-center{flex:1;min-width:0}
+.ne-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;font-size:16px;color:#d8d8e2;margin-bottom:4px}
+.ne-toggle{cursor:pointer;width:30px;height:30px;border-radius:50%;background:#ff5a5a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ne-prev,.ne-next{cursor:pointer;font-size:14px;color:#a8a8b6}
+.ne-prog{display:flex;align-items:center;gap:8px;font-size:10px;color:#7d7d8a}
+.ne-bar{flex:1;height:4px;border-radius:2px;background:#2e2e38;cursor:pointer;overflow:hidden}
+.ne-bar i{display:block;height:100%;width:0;background:#ff5a5a}
+.ne-dur{}
+.ne-right{display:flex;align-items:center;gap:8px;width:120px;justify-content:flex-end;font-size:10.5px;color:#8a8a98}
+.ne-q{border:1px solid #3a3a44;border-radius:4px;padding:1px 5px;font-size:10px}
+.ne-vbar{width:56px;height:4px;border-radius:2px;background:#2e2e38;cursor:pointer;overflow:hidden}
+.ne-vbar i{display:block;height:100%;background:#8a8a98}
+
+/* ===== 豆包 ===== */
+.db-root{height:100%;display:flex;background:var(--panel-solid);overflow:hidden}
+.db-side{width:196px;flex:0 0 auto;border-right:1px solid var(--card-stroke);display:flex;flex-direction:column;padding:12px;gap:10px;background:var(--card)}
+.db-logo{display:flex;align-items:center;gap:8px;font-size:13px;padding:2px 4px 6px}
+.db-new{height:32px;border-radius:8px;border:1px solid var(--card-stroke);background:transparent;color:var(--accent);font-size:12px;cursor:pointer}
+.db-new:hover{background:rgba(120,160,220,.12)}
+.db-list{flex:1;overflow:auto;font-size:12px}
+.db-li{padding:9px 8px;border-radius:6px;color:var(--sub);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-li:hover{background:rgba(120,160,220,.1)}
+.db-li.on{background:rgba(120,160,220,.16);color:var(--text)}
+.db-mode{font-size:10.5px;color:var(--sub);line-height:1.5;border-top:1px solid var(--card-stroke);padding-top:8px}
+.db-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.db-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--card-stroke);font-size:13px}
+.db-chip{font-size:10.5px;color:var(--sub);border:1px solid var(--card-stroke);border-radius:10px;padding:1px 8px}
+.db-msgs{flex:1;overflow:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.db-msg{display:flex;gap:10px;max-width:86%}
+.db-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.db-av{width:30px;height:30px;border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:12px;overflow:hidden}
+.db-bub{padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--card-stroke);font-size:13px;line-height:1.7;word-break:break-word}
+.db-msg.me .db-bub{background:var(--accent);color:#fff;border-color:transparent}
+.db-input{display:flex;gap:10px;padding:10px 16px 4px;border-top:1px solid var(--card-stroke)}
+.db-input textarea{flex:1;resize:none;height:64px;border-radius:8px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:8px 10px;font-size:12.5px;outline:0;font-family:inherit}
+.db-send{width:76px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-size:12.5px;cursor:pointer}
+.db-send:hover{filter:brightness(1.08)}
+.db-note{padding:0 16px 10px;font-size:10.5px;color:var(--sub)}
+@media(max-width:860px){
+  .ac-grid{grid-template-columns:1fr}
+  .ac-top{flex-wrap:wrap;gap:10px}
+  .ac-title{flex:1 1 100%}
+  .ac-search{width:100%;flex:1 1 100%}
+  .ac-card{flex-wrap:wrap}
+  .ac-meta{flex:1 1 62%}
+  .ac-acts{flex-direction:row;width:100%;gap:8px}
+  .ac-acts .btn{flex:1;width:auto;min-width:0}
+  .ac-hero{padding:14px 16px}
+  .ac-hero-ico{display:none}
+  .ac-hero-tx h2{font-size:15px}
+  .ne-side,.db-side{display:none}
+  .ne-cards{grid-template-columns:repeat(2,1fr)}
+  .ne-right{display:none}
+  .ne-now{width:44%}
+}
+
+.ne-note{font-size:34px;color:#fff;opacity:.9;line-height:1;font-family:'Segoe UI Symbol',serif}
+
 </style>
 </head>
 <body>
@@ -791,6 +930,13 @@ const I = (() => {
     check: `<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
     phone: `<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>`,
     info: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 7v1.2M12 10.5v7" stroke="currentColor" stroke-width="1.5"/></svg>`,
+    netease: `<svg viewBox="0 0 24 24"><defs><radialGradient id="neg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#c20c0c"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#neg)"/><path d="M9.6 15.6a2.1 2.1 0 102.1 2.1V8.4l4.2-1v2.2l-2.1.5" fill="#fff"/><path d="M9.6 15.6a2.1 2.1 0 102.1 2.1V8.4" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="11.7" cy="17.7" r="2.1" fill="#fff"/><path d="M13.8 8.6l4.2-1.1" stroke="#fff" stroke-width="1.6"/></svg>`,
+    doubao: `<svg viewBox="0 0 24 24"><defs><linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#1f4fd8"/></linearGradient></defs><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.2" fill="url(#dbg)"/><path d="M6.6 9.4c0-1.6 1.3-2.9 2.9-2.9h5c1.6 0 2.9 1.3 2.9 2.9v4.4c0 1.6-1.3 2.9-2.9 2.9H11l-3.2 2.3v-2.6c-.7-.5-1.2-1.4-1.2-2.4z" fill="#fff"/><circle cx="9.9" cy="11.3" r=".95" fill="#1f4fd8"/><circle cx="12" cy="11.3" r=".95" fill="#1f4fd8"/><circle cx="14.1" cy="11.3" r=".95" fill="#1f4fd8"/></svg>`,
+    wechat: `<svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="4.6" fill="#14bf49"/><path d="M11.2 6.3c3 0 5.4 1.9 5.4 4.3s-2.4 4.3-5.4 4.3c-.6 0-1.2-.1-1.7-.2l-2.2 1.2.5-1.8c-1.1-.8-1.8-2-1.8-3.4 0-2.4 2.4-4.4 5.2-4.4z" fill="#fff"/><path d="M14.6 12.6c2.3 0 4.2 1.5 4.2 3.4s-1.9 3.4-4.2 3.4c-.5 0-1-.1-1.4-.2l-1.7 1 .4-1.5c-.9-.6-1.4-1.6-1.4-2.7 0-1.9 1.8-3.4 4.1-3.4z" fill="#fff" opacity=".85"/></svg>`,
+    qq: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#12b7f5"/><path d="M12 4.6c-2.6 0-4.4 2-4.4 4.6 0 1.1.3 1.9.3 2.6-.7 1.2-1.8 2.7-1.5 4 .2.9 1.6.9 2 .2.1-.3 1.6-.7 2.4-.5.9 2.2 1 2.2 1s1.7-.1 2.2-1c-.4-.8-.8-2.3-.7-2.4.4.7 1.8.7 2 .2 1.3-1.4-.8-2.8-1.5-4 0-.7.3-1.5.3-2.6 0-2.6-1.8-4.6-4.4-4.6z" fill="#fff"/><circle cx="10.4" cy="9.2" r=".8" fill="#12b7f5"/><circle cx="13.6" cy="9.2" r=".8" fill="#12b7f5"/><path d="M10.6 12.2c.9.6 1.9.6 2.8 0" stroke="#12b7f5" stroke-width="1" fill="none"/></svg>`,
+    wps: `<svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="3.6" fill="#e2231a"/><text x="12" y="16.2" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">W</text></svg>`,
+    chrome: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 2a10 10 0 00-8.6 5h9.9a4.4 4.4 0 013.3 1.5L20.6 4A9.9 9.9 0 0012 2z" fill="#ea4335"/><path d="M2 12a10 10 0 004.9 8.6l4.9-8.5a4.4 4.4 0 01-2-3.7z" fill="#34a853"/><path d="M12 22a10 10 0 008.6-5l-4.9-8.5a4.4 4.4 0 01-3.4 2z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.2" fill="#4285f4"/></svg>`,
+    appcenter: `<svg viewBox="0 0 24 24"><path d="M4 7.5h16l1.2 12.4c.1 1-.7 1.9-1.7 1.9H4.5c-1 0-1.8-.9-1.7-1.9z" fill="#0f6cbd"/><path d="M8.2 8V6a3.8 3.8 0 017.6 0v2" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M12 11v6M9 14l3 3 3-3" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`,
   };
   return (name, size = 24) => {
     const s = set[name] || set.file;
@@ -1217,7 +1363,7 @@ function buildTaskbar() {
 
 /* ============ 开始菜单 ============ */
 function buildStart() {
-  const pinned = ['edge', 'explorer', 'settings', 'store', 'windl', 'photos', 'notepad', 'calc', 'terminal', 'mines', 'weather', 'taskmgr'];
+  const pinned = ['appcenter', 'edge', 'explorer', 'settings', 'store', 'windl', 'photos', 'notepad', 'calc', 'terminal', 'mines', 'weather'].concat((typeof INSTALLED !== 'undefined' ? INSTALLED : []).filter(id => { const c = (typeof CATALOG !== 'undefined' ? CATALOG : []).find(x => x.id === id); return c && c.app; }).map(id => CATALOG.find(x => x.id === id).app));
   $('#st-pinned').innerHTML = pinned.map(id => {
     const a = APPS[id]; if (!a) return '';
     return `<div class="st-app" data-app="${id}"><span class="ico">${I(a.icon, 32)}</span><span>${a.name}</span></div>`;
@@ -1431,16 +1577,24 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => { if (e.key === 'Alt') commitAltTab(); });
 
 /* ============ 桌面 / 右键 ============ */
+let deskItems = [];
 function buildDesktopIcons() {
-  const items = [
-    { n: '此电脑', i: 'drive', app: 'explorer', state: { loc: '此电脑' } },
-    { n: '回收站', i: 'recycle', app: 'explorer', state: { loc: '回收站' } },
+  const base = [
+    { n: '此电脑', i: 'drive', loc: '此电脑' },
+    { n: '回收站', i: 'recycle', loc: '回收站' },
     { n: 'Microsoft Edge', i: 'edge', app: 'edge' },
     { n: '文件资源管理器', i: 'explorer', app: 'explorer' },
-    { n: 'Win11-桌面源码.txt', i: 'txt', app: 'notepad', state: { text: DEMO_TEXT } },
-    { n: '我的文档', i: 'folder', app: 'explorer', state: { loc: '文档' } },
+    { n: '应用中心', i: 'appcenter', app: 'appcenter' },
+    { n: '我的文档', i: 'folder', loc: '文档' },
   ];
-  $('#dt-icons').innerHTML = items.map((it, i) => `<div class="dt-ico" data-i="${i}">${I(it.i, 44)}<span>${it.n}</span></div>`).join('');
+  const third = (typeof INSTALLED !== 'undefined' ? INSTALLED : []).map(id => {
+    const c = (typeof CATALOG !== 'undefined' ? CATALOG : []).find(x => x.id === id);
+    return c && c.app ? { n: c.name, i: c.icon, app: c.app } : null;
+  }).filter(Boolean);
+  const deskFiles = (typeof FILES !== 'undefined' && FILES['桌面'] ? FILES['桌面'] : []).filter(f => f.t !== 'shortcut')
+    .map(f => ({ n: f.n, i: f.t === 'folder' ? 'folder' : f.t === 'img' ? 'img' : f.t === 'txt' ? 'txt' : 'file', file: f }));
+  deskItems = base.concat(third, deskFiles);
+  $('#dt-icons').innerHTML = deskItems.map((it, i) => `<div class="dt-ico" data-i="${i}">${I(it.i, 44)}<span>${it.n}</span></div>`).join('');
   $$('#dt-icons .dt-ico').forEach((n, i) => {
     let lastTap = 0;
     n.addEventListener('pointerdown', e => {
@@ -1467,16 +1621,16 @@ function buildDesktopIcons() {
   });
 }
 function openDeskItem(i) {
-  const n = $$('#dt-icons .dt-ico')[i];
-  const items = [
-    { app: 'explorer', state: { loc: '此电脑' } },
-    { app: 'explorer', state: { loc: '回收站' } },
-    { app: 'edge' },
-    { app: 'explorer' },
-    { app: 'notepad', state: { text: DEMO_TEXT } },
-    { app: 'explorer', state: { loc: '文档' } },
-  ];
-  createWindow(items[i].app, { state: items[i].state });
+  const it = deskItems[i];
+  if (!it) return;
+  if (it.app) { createWindow(it.app, { title: it.n }); return; }
+  if (it.loc) { createWindow('explorer', { state: { loc: it.loc } }); return; }
+  const f = it.file;
+  if (!f) return;
+  if (f.t === 'folder') { createWindow('explorer', { state: { loc: '桌面/' + f.n } }); return; }
+  if (f.t === 'txt') { createWindow('notepad', { title: f.n, state: { text: f.text || '' } }); return; }
+  if (f.t === 'img') { createWindow('photos', { title: f.n, state: { grad: f.grad } }); return; }
+  toast('打开文件', f.n, 'file');
 }
 function buildDesktopMenu() {
   const desk = $('#desktop');
@@ -1503,6 +1657,10 @@ let deskFileSeq = 0;
 function newDesktopFile() {
   deskFileSeq++;
   const name = `新建文本文档 (${deskFileSeq}).txt`;
+  if (typeof FILES !== 'undefined') FILES['桌面'].push({ n: name, t: 'txt', size: '0 KB', date: '刚刚', text: '' });
+  buildDesktopIcons();
+  toast('已新建', name, 'txt', 2500);
+  return;
   const box = $('#dt-icons');
   const d = document.createElement('div');
   d.className = 'dt-ico';
@@ -2644,6 +2802,315 @@ const APPS = {
   media: { name: '媒体播放器', icon: 'music', w: 820, h: 600, mount: mountMedia },
   mail: { name: '邮件', icon: 'mail', w: 980, h: 640, mount: mountMail, single: true },
 };
+
+</script>
+<script>
+/* ================= 应用中心 / 第三方应用 ================= */
+
+const INSTALL_KEY = 'win11.installed.v1';
+let INSTALLED = [];
+try { INSTALLED = JSON.parse(localStorage.getItem(INSTALL_KEY) || '[]'); } catch (e) { INSTALLED = []; }
+if (!Array.isArray(INSTALLED)) INSTALLED = [];
+function saveInstalled() { try { localStorage.setItem(INSTALL_KEY, JSON.stringify(INSTALLED)); } catch (e) { } }
+
+const CATALOG = [
+  {
+    id: 'netease', name: '网易云音乐', vendor: '网易', size: '132 MB', ver: '9.1.2', cat: '音乐',
+    desc: '海量曲库、每日推荐、歌单与电台，评论区文化。', dl: 'https://music.163.com/#/download',
+    app: 'netease', icon: 'netease', tags: ['音乐', '播放器']
+    },
+  {
+    id: 'doubao', name: '豆包', vendor: '字节跳动', size: '186 MB', ver: '3.8.0', cat: 'AI',
+    desc: 'AI 智能助手：聊天问答、写作润色、翻译、图片理解。', dl: 'https://www.doubao.com/download',
+    app: 'doubao', icon: 'doubao', tags: ['AI', '助手']
+  },
+  {
+    id: 'wechat', name: '微信', vendor: '腾讯', size: '260 MB', ver: '4.0.3', cat: '社交',
+    desc: 'Windows 桌面版微信，聊天、文件传输、朋友圈。', dl: 'https://pc.weixin.qq.com/',
+    app: null, icon: 'wechat', tags: ['社交', '聊天']
+  },
+  {
+    id: 'qq', name: 'QQ', vendor: '腾讯', size: '310 MB', ver: '9.9.19', cat: '社交',
+    desc: 'QQ Windows 版，群聊、文件、远程协助。', dl: 'https://im.qq.com/pcqq',
+    app: null, icon: 'qq', tags: ['社交']
+  },
+  {
+    id: 'wps', name: 'WPS Office', vendor: '金山办公', size: '220 MB', ver: '12.1', cat: '办公',
+    desc: '文字、表格、演示三合一，兼容 doc/xls/ppt。', dl: 'https://www.wps.cn/',
+    app: null, icon: 'wps', tags: ['办公', '文档']
+  },
+  {
+    id: 'chrome', name: 'Google Chrome', vendor: 'Google', size: '96 MB', ver: '131', cat: '工具',
+    desc: 'Chrome 浏览器，扩展生态与开发者工具。', dl: 'https://www.google.cn/chrome/',
+    app: null, icon: 'chrome', tags: ['浏览器']
+  },
+];
+
+function catOf(id) { return CATALOG.find(c => c.id === id); }
+
+/* ---------------- 应用中心 ---------------- */
+function mountAppCenter(body, W) {
+  const st = W.ctx.state;
+  if (!st.cat) st.cat = '全部';
+  body.innerHTML = `<div class="ac-root">
+    <div class="ac-top">
+      <div class="ac-title"><span class="ac-logo">${I('appcenter', 30)}</span><div><b>应用中心</b><small>下载并安装常用 Windows 软件</small></div></div>
+      <div class="ac-search">${I('search', 15)}<input placeholder="搜索应用、厂商"></div>
+    </div>
+    <div class="ac-tabs"></div>
+    <div class="ac-hero">
+      <div class="ac-hero-tx"><h2>把常用软件装进这台云电脑</h2><p>安装后会在桌面和开始菜单生成图标；网页版可直接使用，完整功能请下载官方客户端。</p></div>
+      <div class="ac-hero-ico">${I('appcenter', 96)}</div>
+    </div>
+    <div class="ac-grid"></div>
+    <div class="ac-foot">共 <b class="ac-n"></b> 个应用 · 已安装 <b class="ac-i"></b> 个 · 安装包来自各软件官方网站</div>
+  </div>`;
+
+  const grid = $('.ac-grid', body);
+    const cats = ['全部', '音乐', 'AI', '社交', '办公', '工具'];
+  $('.ac-tabs', body).innerHTML = cats.map(c => `<button class="ac-tab${c === st.cat ? ' on' : ''}" data-c="${c}">${c}</button>`).join('');
+  $$('.ac-tab', body).forEach(b => b.onclick = () => { st.cat = b.dataset.c; $$('.ac-tab', body).forEach(x => x.classList.toggle('on', x === b)); render(); });
+
+  $('.ac-search input', body).oninput = e => render(e.target.value.trim());
+
+  function render(q = '') {
+    let list = CATALOG.filter(c => (st.cat === '全部' || c.cat === st.cat) && (!q || (c.name + c.vendor + c.tags.join('')).includes(q)));
+    grid.innerHTML = list.map(c => {
+      const on = INSTALLED.includes(c.id);
+      return `<div class="ac-card" data-id="${c.id}">
+        <div class="ac-ico">${I(c.icon, 54)}</div>
+        <div class="ac-meta">
+          <div class="ac-name">${c.name}</div>
+          <div class="ac-sub">${c.vendor} · ${c.size} · v${c.ver}</div>
+          <div class="ac-desc">${c.desc}</div>
+          <div class="ac-tags">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </div>
+        <div class="ac-acts">
+          ${on ? `<button class="btn pri" data-open="${c.id}">打开</button><button class="btn ac-remove" data-remove="${c.id}">卸载</button>`
+          : `<button class="btn pri" data-install="${c.id}">安装</button>`}
+          <button class="btn ac-dl" data-dl="${c.dl}">官网下载</button>
+        </div>
+        <div class="ac-bar"><i></i></div>
+      </div>`;
+    }).join('') || `<div class="ac-empty">没有找到相关应用</div>`;
+    $('.ac-n', body).textContent = CATALOG.length;
+    $('.ac-i', body).textContent = INSTALLED.length;
+
+    $$('[data-install]', grid).forEach(b => b.onclick = () => doInstall(b.dataset.install, b.closest('.ac-card')));
+    $$('[data-remove]', grid).forEach(b => b.onclick = () => doRemove(b.dataset.remove));
+    $$('[data-open]', grid).forEach(b => b.onclick = () => {
+      const c = catOf(b.dataset.open);
+      if (!c) return;
+      if (c.app) createWindow(c.app, { title: c.name });
+      else { toast(c.name, '桌面版需在真实 Windows 中安装，已为你打开官网下载页', 'info', 2600); window.open(c.dl, '_blank'); }
+    });
+    $$('[data-dl]', grid).forEach(b => b.onclick = () => {
+      window.open(b.dataset.dl, '_blank');
+      toast('已打开官网', '浏览器里点“下载”即可获取官方安装包', 'download', 2600);
+    });
+  }
+
+  function doInstall(id, card) {
+    if (INSTALLED.includes(id)) return;
+    const c = catOf(id); if (!c) return;
+    card.classList.add('installing');
+    const bar = $('.ac-bar i', card);
+    bar.style.transition = 'width 1.5s linear';
+    requestAnimationFrame(() => { bar.style.width = '100%'; });
+    const btn = $('[data-install]', card);
+    if (btn) { btn.disabled = true; btn.textContent = '安装中…'; }
+    setTimeout(() => {
+      INSTALLED.push(id); saveInstalled();
+      toast('安装完成', c.name + ' 已添加到桌面与开始菜单', 'check', 3000);
+      if (window.buildDesktopIcons) buildDesktopIcons();
+      if (window.buildStart) buildStart();
+      render();
+    }, 1600);
+  }
+
+  function doRemove(id) {
+    const c = catOf(id); if (!c) return;
+    dlg(W, '卸载 ' + c.name, '确定要从这台云电脑上卸载该应用吗？<br>桌面和开始菜单的图标会一并移除。', [
+      { label: '取消' },
+      { label: '卸载', pri: true, run: () => {
+        INSTALLED = INSTALLED.filter(x => x !== id); saveInstalled();
+        toast('已卸载', c.name, 'trash', 2400);
+        if (window.buildDesktopIcons) buildDesktopIcons();
+        if (window.buildStart) buildStart();
+        render();
+      } }
+    ]);
+  }
+
+  render();
+}
+
+/* ---------------- 网易云音乐（网页版） ---------------- */
+const TRACKS = [
+  { n: '起风了', a: '买辣椒也用券', l: 325, g: 'linear-gradient(135deg,#1f4037,#99f2c8)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+  { n: '漠河舞厅', a: '柳爽', l: 333, g: 'linear-gradient(135deg,#232526,#414345)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+  { n: '孤勇者', a: '陈奕迅', l: 256, g: 'linear-gradient(135deg,#0f0c29,#302b63)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+  { n: '这世界那么多人', a: '莫文蔚', l: 285, g: 'linear-gradient(135deg,#42275a,#734b6d)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+  { n: '海底', a: '一支榴莲', l: 268, g: 'linear-gradient(135deg,#0b486b,#f56217)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+  { n: '我们万岁', a: '陈奕迅', l: 240, g: 'linear-gradient(135deg,#134e5e,#71b280)', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+];
+
+function mountNetease(body, W) {
+  const st = W.ctx.state;
+  let idx = st.idx || 0, playing = false, cur = 0, dur = 0;
+  const audio = new Audio();
+  audio.preload = 'none';
+
+  body.innerHTML = `<div class="ne-root">
+    <div class="ne-side">
+      <div class="ne-logo">${I('netease', 26)}<b>网易云音乐</b></div>
+      <div class="ne-nav">
+        <div class="ne-ni on">${I('music', 18)}发现音乐</div>
+        <div class="ne-ni">${I('phone', 18)}播客</div>
+        <div class="ne-ni">${I('camera', 18)}视频</div>
+        <div class="ne-ni">${I('user', 18)}我的音乐</div>
+        <div class="ne-ni">${I('globe', 18)}关注</div>
+      </div>
+      <div class="ne-playlist"><b>创建的歌单</b><div>我喜欢的音乐 · 128</div><div>夜里的歌 · 36</div><div>通勤循环 · 52</div></div>
+    </div>
+    <div class="ne-main">
+      <div class="ne-top"><span class="ne-back">${I('back', 20)}</span><span class="ne-back">${I('forward', 20)}</span>
+        <div class="ne-search">${I('search', 14)}<input placeholder="搜索音乐、歌手、歌单"></div>
+        <span class="ne-user">蒋</span></div>
+      <div class="ne-body">
+        <div class="ne-h1">推荐歌单 <span>更多 ›</span></div>
+        <div class="ne-cards">${TRACKS.slice(0, 4).map((t, i) => `<div class="ne-card" data-i="${i}"><div class="ne-cover" style="background:${t.g}"><span class="ne-note">♪</span><span class="ne-playdot">▶</span></div><div class="ne-cname">${t.n}</div><div class="ne-cby">by ${t.a}</div></div>`).join('')}</div>
+        <div class="ne-h1">排行榜</div>
+        <div class="ne-rank">
+          ${TRACKS.map((t, i) => `<div class="ne-row" data-i="${i}"><span class="ne-no">${String(i + 1).padStart(2, '0')}</span><span class="ne-rn">${t.n}</span><span class="ne-ra">${t.a}</span><span class="ne-rl">${Math.floor(t.l / 60)}:${String(t.l % 60).padStart(2, '0')}</span><span class="ne-rp">▶</span></div>`).join('')}
+        </div>
+        <div class="ne-tip">播放器使用公开示例音源演示交互；正版曲库需登录网易云账号或使用官方客户端。</div>
+      </div>
+      <div class="ne-player">
+        <div class="ne-now"><div class="ne-pcover" style="background:${TRACKS[idx].g}"><span class="ne-note" style="font-size:20px">♪</span></div>
+          <div class="ne-ptx"><b class="ne-ptitle">${TRACKS[idx].n}</b><small class="ne-part">${TRACKS[idx].a}</small></div>
+          <span class="ne-like">♡</span></div>
+        <div class="ne-center">
+          <div class="ne-ctrl"><span class="ne-prev">⏮</span><span class="ne-toggle">▶</span><span class="ne-next">⏭</span></div>
+          <div class="ne-prog"><span class="ne-cur">00:00</span><div class="ne-bar"><i></i></div><span class="ne-dur">00:00</span></div>
+        </div>
+        <div class="ne-right"><span class="ne-q">极高</span><span class="ne-vol">${I('music', 16)}</span><div class="ne-vbar"><i></i></div></div>
+      </div>
+    </div>
+  </div>`;
+
+  const $n = s => $('.ne-' + s, body);
+  function paint() {
+    const t = TRACKS[idx];
+    $('.ne-pcover', body).style.background = t.g;
+    $n('ptitle').textContent = t.n; $n('part').textContent = t.a;
+    $('.ne-toggle', body).textContent = playing ? '⏸' : '▶';
+    $('.ne-cur', body).textContent = fmt(cur); $('.ne-dur', body).textContent = fmt(dur || t.l);
+    $('.ne-bar i', body).style.width = ((dur ? cur / dur : 0) * 100) + '%';
+    $$('.ne-row', body).forEach((r, i) => r.classList.toggle('on', i === idx));
+  }
+  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  function load(i, autoplay = true) {
+    idx = i; cur = 0; dur = 0;
+    audio.src = TRACKS[i].src;
+    paint();
+    if (autoplay) play();
+  }
+  function play() {
+    audio.play().then(() => { playing = true; paint(); }).catch(() => {
+      toast('播放失败', '示例音源加载失败，请检查网络', 'info', 2400);
+    });
+  }
+  function toggle() {
+    if (!audio.src) load(idx);
+    else if (audio.paused) play();
+    else { audio.pause(); playing = false; paint(); }
+  }
+
+  $$('.ne-row', body).forEach(r => r.onclick = () => load(+r.dataset.i));
+  $$('.ne-card', body).forEach(c => c.onclick = () => load(+c.dataset.i));
+  $('.ne-toggle', body).onclick = toggle;
+  $('.ne-prev', body).onclick = () => load((idx + TRACKS.length - 1) % TRACKS.length);
+  $('.ne-next', body).onclick = () => load((idx + 1) % TRACKS.length);
+  $('.ne-bar', body).onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (audio.duration) { audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration; }
+  };
+  $('.ne-vbar', body).onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    audio.volume = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    $('.ne-vbar i', body).style.width = (audio.volume * 100) + '%';
+  };
+  audio.addEventListener('timeupdate', () => { cur = audio.currentTime; dur = audio.duration || 0; paint(); });
+  audio.addEventListener('ended', () => load((idx + 1) % TRACKS.length));
+  audio.addEventListener('play', () => { playing = true; paint(); });
+  audio.addEventListener('pause', () => { playing = false; paint(); });
+
+  audio.volume = .6;
+  $('.ne-vbar i', body).style.width = '60%';
+  paint();
+  W.ctx.cleanup = () => { audio.pause(); audio.removeAttribute('src'); };
+}
+
+/* ---------------- 豆包（网页版聊天） ---------------- */
+function mountDoubao(body, W) {
+  const st = W.ctx.state;
+  let msgs = st.msgs || [
+    { r: 'ai', t: '你好，我是豆包。可以做你的学习搭子、写稿助手和翻译。想聊点什么？' },
+  ];
+  body.innerHTML = `<div class="db-root">
+    <div class="db-side">
+      <div class="db-logo">${I('doubao', 26)}<b>豆包</b></div>
+      <button class="db-new">＋ 新建对话</button>
+      <div class="db-list">
+        <div class="db-li on">今天 · 学习计划</div>
+        <div class="db-li">英语听力怎么练</div>
+        <div class="db-li">帮我写一段文案</div>
+      </div>
+      <div class="db-mode">网页演示版<br><small>完整能力请下载桌面客户端</small></div>
+    </div>
+    <div class="db-main">
+      <div class="db-top"><b>豆包</b><span class="db-chip">AI 助手 · 在线</span></div>
+      <div class="db-msgs"></div>
+      <div class="db-input"><textarea placeholder="给豆包发消息…（Enter 发送，Shift+Enter 换行）"></textarea><button class="db-send">发送</button></div>
+      <div class="db-note">回答由本地规则生成，仅用于演示界面；真实模型需联网并登录账号。</div>
+    </div>
+  </div>`;
+
+  const box = $('.db-msgs', body), ta = $('.db-input textarea', body);
+  function render() {
+    box.innerHTML = msgs.map(m => `<div class="db-msg ${m.r}"><div class="db-av">${m.r === 'ai' ? I('doubao', 30) : '蒋'}</div><div class="db-bub">${m.t.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</div></div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+  function reply(q) {
+    const s = q.toLowerCase();
+    if (/你好|hi|hello/.test(s)) return '你好呀，蒋承谕。今天想学点什么，还是想让我陪你聊会儿？';
+    if (/英语|听力|单词/.test(s)) return '英语听力可以这样练：\n1. 先盲听一遍，只抓关键词；\n2. 第二遍看文本，标记连读和弱读；\n3. 跟读三遍，注意句子重音；\n4. 最后默写核心句。\n每天 15 分钟，两周就能听出差别。';
+    if (/网易云|音乐|歌/.test(s)) return '这台云电脑的「应用中心」里可以安装网易云音乐，装完桌面会出现红色音符图标，点开就是播放器界面。';
+    if (/学习|计划|复习/.test(s)) return '给你一个今晚的两小时版本：\n· 40 分钟 数学专题（先做题再看解析）\n· 30 分钟 英语听力 + 跟读\n· 20 分钟 语文背诵\n· 10 分钟 整理错题\n中间休息 5 分钟，别熬太晚。';
+    if (/云电脑|windows|系统/.test(s)) return '你现在就在一台浏览器里的 Windows 11 云桌面里。可以装应用、改主题、用资源管理器，但真实 .exe 程序仍需在真正的 Windows 上运行。';
+    if (/写|文案|作文/.test(s)) return '给我一个主题和想要的语气（温柔 / 犀利 / 校园 / 伤感），我给你写一版，再改到你满意。';
+    return '我收到了：「' + q.slice(0, 40) + '」。\n这是网页演示版的本地回复——真正接入模型后，我可以帮你查资料、写东西、分析图片。';
+  }
+  function send() {
+    const v = ta.value.trim(); if (!v) return;
+    msgs.push({ r: 'me', t: v }); ta.value = ''; render();
+    setTimeout(() => { msgs.push({ r: 'ai', t: reply(v) }); render(); }, 500);
+    st.msgs = msgs;
+  }
+  $('.db-send', body).onclick = send;
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+  $('.db-new', body).onclick = () => { msgs = [{ r: 'ai', t: '新对话已开始，说吧。' }]; render(); };
+  $$('.db-li', body).forEach(l => l.onclick = () => { $$('.db-li', body).forEach(x => x.classList.remove('on')); l.classList.add('on'); });
+  render();
+}
+
+Object.assign(APPS, {
+  appcenter: { name: '应用中心', icon: 'appcenter', w: 1060, h: 720, mount: mountAppCenter, single: true },
+  netease: { name: '网易云音乐', icon: 'netease', w: 1080, h: 700, mount: mountNetease, single: true },
+  doubao: { name: '豆包', icon: 'doubao', w: 980, h: 680, mount: mountDoubao, single: true },
+});
 
 </script>
 <script>
