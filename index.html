@@ -743,6 +743,45 @@ body.faded{filter:brightness(.6)}
 }
 
 
+
+/* ===== 网页应用（iframe 窗口） ===== */
+.wb-root{height:100%;display:flex;flex-direction:column;background:var(--panel-solid)}
+.wb-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--card-stroke);background:var(--card)}
+.wb-btn{border:1px solid var(--card-stroke);background:var(--card);color:var(--text);border-radius:4px;font-size:11.5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.wb-btn:hover{background:rgba(120,160,220,.12)}
+.wb-url{flex:1;min-width:0;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;border-radius:4px;background:rgba(120,120,120,.12)}
+.wb-view{flex:1;min-height:0;position:relative;background:#fff}
+.wb-view iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.wb-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--panel-solid);color:var(--sub);font-size:12px;text-align:center;padding:24px}
+.wb-cover i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(120,160,220,.35);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.wb-foot{padding:5px 10px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--card-stroke);background:var(--card);display:flex;gap:5px;align-items:center}
+.wm-root{height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--panel-solid)}
+.wm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wm-title{display:flex;align-items:center;gap:12px}
+.wm-title b{font-size:15px}
+.wm-title small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+.wm-sec{font-size:12px;color:var(--sub);margin-top:4px;border-bottom:1px solid var(--card-stroke);padding-bottom:6px}
+.wm-list{display:flex;flex-direction:column;gap:8px}
+.wm-empty{font-size:12px;color:var(--sub);padding:16px;text-align:center;border:1px dashed var(--card-stroke);border-radius:8px}
+.wm-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--card);border:1px solid var(--card-stroke);border-radius:8px}
+.wm-meta{flex:1;min-width:0}
+.wm-meta b{font-size:13px;display:block}
+.wm-meta small{font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.wm-act{display:flex;gap:6px}
+.wm-act .btn{padding:4px 10px;font-size:11.5px}
+.wm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;align-content:start}
+.wm-card{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--card);border:1px solid var(--card-stroke);border-radius:8px}
+.wm-cardtop{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.wm-card small{font-size:10.5px;color:var(--sub);line-height:1.6;flex:1}
+.wm-cardbtn{display:flex;gap:6px;justify-content:flex-end}
+.wm-cardbtn .btn{padding:4px 10px;font-size:11.5px}
+.wm-note{font-size:10.5px;color:var(--sub);display:flex;gap:6px;align-items:flex-start;line-height:1.7;border-top:1px solid var(--card-stroke);padding-top:8px}
+@media (max-width:700px){
+  .wm-grid{grid-template-columns:1fr}
+  .wm-root{padding:12px}
+  .wm-act{flex-wrap:wrap}
+}
+
 /* ===== 远程真机 ===== */
 .rd-root{height:100%;display:flex;flex-direction:column;background:var(--panel-solid)}
 .rd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--card-stroke);background:var(--card)}
@@ -1760,15 +1799,17 @@ function buildDesktopIcons() {
     { n: '我的文档', i: 'folder', loc: '文档' },
     { n: 'APK 安装器', i: 'apk', app: 'apkinstaller' },
     { n: '远程真机', i: 'remote', app: 'remote' },
+    { n: '网页应用', i: 'web', app: 'webapps' },
   ];
   const apkItems = (typeof apkDeskItems === 'function' ? apkDeskItems() : []);
+  const webItems = (typeof webDeskItems === 'function' ? webDeskItems() : []);
   const third = (typeof INSTALLED !== 'undefined' ? INSTALLED : []).map(id => {
     const c = (typeof CATALOG !== 'undefined' ? CATALOG : []).find(x => x.id === id);
     return c && c.app ? { n: c.name, i: c.icon, app: c.app } : null;
   }).filter(Boolean);
   const deskFiles = (typeof FILES !== 'undefined' && FILES['桌面'] ? FILES['桌面'] : []).filter(f => f.t !== 'shortcut')
     .map(f => ({ n: f.n, i: f.t === 'folder' ? 'folder' : f.t === 'img' ? 'img' : f.t === 'txt' ? 'txt' : 'file', file: f }));
-  deskItems = base.concat(third, apkItems, deskFiles);
+  deskItems = base.concat(third, apkItems, webItems, deskFiles);
   $('#dt-icons').innerHTML = deskItems.map((it, i) => `<div class="dt-ico" data-i="${i}">${I(it.i, 44)}<span>${it.n}</span></div>`).join('');
   $$('#dt-icons .dt-ico').forEach((n, i) => {
     let lastTap = 0;
@@ -3880,6 +3921,166 @@ function mountRemote(body, W) {
 }
 
 APPS.remote = { name: '远程真机', icon: 'remote', w: 1040, h: 700, mount: mountRemote };
+
+</script>
+<script>
+/* ================= 网页应用：把真实网站嵌进桌面窗口 ================= */
+const WEB_KEY = 'win11.web.v1';
+let WEB_APPS = [];
+try { WEB_APPS = JSON.parse(localStorage.getItem(WEB_KEY) || '[]'); } catch (e) { WEB_APPS = []; }
+if (!Array.isArray(WEB_APPS)) WEB_APPS = [];
+function saveWebApps() { try { localStorage.setItem(WEB_KEY, JSON.stringify(WEB_APPS)); } catch (e) { } }
+function webDeskItems() { return WEB_APPS.map(a => ({ n: a.name, i: 'web', app: 'web:' + a.id })); }
+
+const WEB_PRESETS = [
+  { name: '微信读书', url: 'https://weread.qq.com/', note: '真实站点，可扫码登录，书架与阅读可用' },
+  { name: '微博', url: 'https://m.weibo.cn/', note: '真实站点的手机版，信息流可滑动' },
+  { name: '百度', url: 'https://www.baidu.com/', note: '搜索框可用（宽屏下布局会挤）' },
+  { name: '网易云音乐', url: 'https://music.163.com/', note: '官网只渲染出导航，播放页在 iframe 里被限制' },
+  { name: '哔哩哔哩', url: 'https://www.bilibili.com/', note: '站点禁止被嵌入时会白屏，用新窗口打开' },
+];
+
+function webFind(id) { return WEB_APPS.find(a => a.id === id) || ((APPS['web:' + id] || {})._app); }
+
+function webRegister(a) {
+  APPS['web:' + a.id] = {
+    name: a.name, icon: 'web', w: isMobile() ? 0 : 1024, h: isMobile() ? 0 : 700,
+    mount: (body, W) => mountWebApp(body, W, a.id), _app: a,
+  };
+}
+
+function mountWebApp(body, W, id) {
+  const a = webFind(id);
+  if (!a) { body.innerHTML = '<div style="padding:20px">应用已移除</div>'; return; }
+  body.innerHTML = `<div class="wb-root">
+    <div class="wb-bar">
+      <button class="wb-btn" id="wbBack" title="刷新">⟳</button>
+      <div class="wb-url" id="wbUrl">${a.url}</div>
+      <button class="wb-btn" id="wbGo">新窗口</button>
+      <button class="wb-btn" id="wbEdit">设置</button>
+    </div>
+    <div class="wb-view" id="wbView">
+      <iframe src="${a.url}" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe>
+      <div class="wb-cover" id="wbCover"><i></i><span>正在加载 ${a.name}…</span></div>
+    </div>
+    <div class="wb-foot">${I('info', 13)} 这是真实网站页面，登录、内容都是真的；部分站点禁止被嵌入，白屏时点「新窗口」。</div>
+  </div>`;
+
+  const view = $('#wbView', body), cover = $('#wbCover', body), frame = $('iframe', view);
+  function showCover(txt, spin) {
+    cover.style.display = 'flex';
+    cover.innerHTML = (spin ? '<i></i>' : '') + `<span>${txt}</span>`;
+  }
+  function hideCover() { cover.style.display = 'none'; }
+  frame.addEventListener('load', () => { setTimeout(hideCover, 250); });
+  const timer = setTimeout(() => {
+    showCover('加载较慢，或该站点禁止被嵌入。可点右上「新窗口」直接打开。', false);
+  }, 8000);
+
+  $('#wbBack', body).onclick = () => {
+    const cur = webFind(id); frame.src = 'about:blank';
+    showCover('正在重新加载…', true);
+    setTimeout(() => { frame.src = cur.url + (cur.url.includes('?') ? '&' : '?') + '_r=' + Date.now(); }, 60);
+  };
+  $('#wbGo', body).onclick = () => window.open(webFind(id).url, '_blank');
+  $('#wbEdit', body).onclick = () => webEdit(id, W);
+
+  W.ctx.cleanup = () => { clearTimeout(timer); try { frame.src = 'about:blank'; } catch (e) { } };
+}
+
+/* ---------- 新建 / 编辑 ---------- */
+function webCreateDialog(pre, W) {
+  const name = pre ? pre.name : '';
+  const url = pre ? pre.url : '';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;font-size:12.5px';
+  wrap.innerHTML = `<div style="display:flex;gap:8px"><input id="wnName" placeholder="名称，例如 微信读书" value="${name}" style="flex:1;height:32px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 8px;outline:0">
+    <input id="wnUrl" placeholder="https://..." value="${url}" style="flex:2;height:32px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 8px;outline:0"></div>
+    <div style="font-size:11px;color:var(--sub);line-height:1.7">保存后会在桌面生成图标，双击以 PC 窗口打开真实网页。<br>https 站点若设置 X-Frame-Options / frame-ancestors 会拒绝嵌入，用「新窗口」即可。</div>`;
+  dlg(null, pre ? '添加到桌面' : '新建网页应用', wrap, [
+    { label: '取消' },
+    { label: '添加', pri: true, keep: true, run: () => {
+      const n = ($('#wnName', wrap).value || '').trim() || '网页应用';
+      let u = ($('#wnUrl', wrap).value || '').trim();
+      if (!/^https?:\/\//i.test(u)) { toast('地址无效', '请填写 http(s) 开头的网址', 'info'); return; }
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const app = { id, name: n, url: u };
+      WEB_APPS.push(app); saveWebApps(); webRegister(app);
+      if (window.buildDesktopIcons) buildDesktopIcons();
+      toast('已添加到桌面', n, 'check', 2200);
+      wrap.remove();
+      createWindow('web:' + id, { title: n });
+    } }
+  ]);
+}
+
+function webEdit(id, W) {
+  const a = webFind(id); if (!a) return;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+    <label>名称<input id="weName" value="${a.name}" style="width:100%;height:32px;margin-top:6px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 8px;outline:0"></label>
+    <label>网址<input id="weUrl" value="${a.url}" style="width:100%;height:32px;margin-top:6px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 8px;outline:0"></label></div>`;
+  dlg(null, '修改网页应用', wrap, [
+    { label: '移除', run: () => {
+      WEB_APPS = WEB_APPS.filter(x => x.id !== id); saveWebApps();
+      delete APPS['web:' + id];
+      if (window.buildDesktopIcons) buildDesktopIcons();
+      toast('已移除', a.name, 'trash', 2000);
+    } },
+    { label: '保存', pri: true, run: () => {
+      a.name = ($('#weName', wrap).value || a.name).trim();
+      let u = ($('#weUrl', wrap).value || '').trim();
+      if (/^https?:\/\//i.test(u)) a.url = u;
+      saveWebApps(); if (window.buildDesktopIcons) buildDesktopIcons();
+      toast('已保存', '重新打开应用生效', 'check', 2200);
+    } }
+  ]);
+}
+
+/* ---------- 管理窗口 ---------- */
+function mountWebManager(body, W) {
+  body.innerHTML = `<div class="wm-root">
+    <div class="wm-head"><div class="wm-title">${I('web', 34)}<div><b>网页应用</b><small>把真实网站装成桌面窗口，登录与内容都是真的</small></div></div>
+      <button class="btn pri" id="wmNew">新建网页应用</button></div>
+    <div class="wm-sec">已添加</div>
+    <div class="wm-list" id="wmList"></div>
+    <div class="wm-sec">推荐（点击添加到桌面）</div>
+    <div class="wm-grid" id="wmGrid"></div>
+    <div class="wm-note">${I('info', 14)} 仍是真浏览器内核在加载网页，只是换了窗口外壳；站点是否允许被 iframe 嵌入由对方服务器决定。</div>
+  </div>`;
+
+  $('#wmNew', body).onclick = () => webCreateDialog(null, W);
+
+  function render() {
+    const list = $('#wmList', body);
+    if (!WEB_APPS.length) list.innerHTML = '<div class="wm-empty">还没有网页应用，从下面推荐里挑一个，或点「新建」。</div>';
+    else list.innerHTML = WEB_APPS.map(a => `<div class="wm-row"><div class="wm-ico">${I('web', 28)}</div>
+      <div class="wm-meta"><b>${a.name}</b><small>${a.url}</small></div>
+      <div class="wm-act"><button class="btn pri" data-open="${a.id}">打开</button><button class="btn" data-edit="${a.id}">设置</button><button class="btn ak-del" data-del="${a.id}">移除</button></div></div>`).join('');
+    $$('[data-open]', list).forEach(b => b.onclick = () => createWindow('web:' + b.dataset.open, { title: (webFind(b.dataset.open) || {}).name }));
+    $$('[data-edit]', list).forEach(b => b.onclick = () => webEdit(b.dataset.edit, W));
+    $$('[data-del]', list).forEach(b => b.onclick = () => {
+      WEB_APPS = WEB_APPS.filter(x => x.id !== b.dataset.del); saveWebApps();
+      delete APPS['web:' + b.dataset.del];
+      render(); if (window.buildDesktopIcons) buildDesktopIcons();
+    });
+
+    const grid = $('#wmGrid', body);
+    grid.innerHTML = WEB_PRESETS.map((p, i) => `<div class="wm-card"><div class="wm-cardtop">${I('web', 22)}<b>${p.name}</b></div>
+      <small>${p.note}</small><div class="wm-cardbtn"><button class="btn" data-pre="${i}">添加到桌面</button><button class="btn pri" data-try="${i}">预览</button></div></div>`).join('');
+    $$('[data-pre]', grid).forEach(b => b.onclick = () => webCreateDialog(WEB_PRESETS[+b.dataset.pre], W));
+    $$('[data-try]', grid).forEach(b => b.onclick = () => {
+      const p = WEB_PRESETS[+b.dataset.try];
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      webRegister({ id, name: p.name, url: p.url });
+      createWindow('web:' + id, { title: p.name });
+    });
+  }
+  render();
+}
+
+APPS.webapps = { name: '网页应用', icon: 'web', w: 960, h: 660, mount: mountWebManager };
+WEB_APPS.forEach(webRegister);
 
 </script>
 <script>
