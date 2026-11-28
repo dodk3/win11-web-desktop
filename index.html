@@ -2889,7 +2889,9 @@ let INSTALLED = [];
 try { INSTALLED = JSON.parse(localStorage.getItem(INSTALL_KEY) || '[]'); } catch (e) { INSTALLED = []; }
 if (!Array.isArray(INSTALLED)) INSTALLED = [];
 const DEFAULT_APPS = ['wechat', 'qq', 'dingtalk', 'seewo', 'netease', 'doubao'];
-try { if (localStorage.getItem(INSTALL_KEY) === null) INSTALLED = DEFAULT_APPS.slice(); } catch (e) { INSTALLED = DEFAULT_APPS.slice(); }
+// 预装应用常驻：无论本地记录如何，桌面始终保留这六个高频应用
+INSTALLED = [...new Set([...DEFAULT_APPS, ...INSTALLED])];
+try { if (localStorage.getItem(INSTALL_KEY) === null) saveInstalled(); } catch (e) {}
 function saveInstalled() { try { localStorage.setItem(INSTALL_KEY, JSON.stringify(INSTALLED)); } catch (e) { } }
 
 const CATALOG = [
@@ -2975,7 +2977,7 @@ function mountAppCenter(body, W) {
           <div class="ac-tags">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
         </div>
         <div class="ac-acts">
-          ${on ? `<button class="btn pri" data-open="${c.id}">打开</button><button class="btn ac-remove" data-remove="${c.id}">卸载</button>`
+          ${on ? `<button class="btn pri" data-open="${c.id}">打开</button>${DEFAULT_APPS.includes(c.id) ? '' : `<button class="btn ac-remove" data-remove="${c.id}">卸载</button>`}`
           : `<button class="btn pri" data-install="${c.id}">安装</button>`}
           <button class="btn ac-dl" data-dl="${c.dl}">官网下载</button>
         </div>
@@ -3019,6 +3021,7 @@ function mountAppCenter(body, W) {
 
   function doRemove(id) {
     const c = catOf(id); if (!c) return;
+    if (DEFAULT_APPS.includes(id)) { toast('预装应用', c.name + ' 为云桌面预装应用，不可卸载', 'info', 2600); return; }
     dlg(W, '卸载 ' + c.name, '确定要从这台云电脑上卸载该应用吗？<br>桌面和开始菜单的图标会一并移除。', [
       { label: '取消' },
       { label: '卸载', pri: true, run: () => {
