@@ -1,0 +1,18 @@
+{
+  "name": "Windows 11 云桌面",
+  "short_name": "Win11 云桌面",
+  "description": "独立的 Windows 11 网页桌面系统：开机、锁屏、多窗口、应用中心、白板与下载。",
+  "lang": "zh-CN",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#04101d",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

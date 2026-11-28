@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#04101d">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Win11 云桌面">
+<meta name="application-name" content="Win11 云桌面">
 <title>Windows 11 云桌面</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
@@ -755,6 +763,10 @@ body.faded{filter:brightness(.6)}
 .sb-stage{flex:1;position:relative;margin:12px;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;touch-action:none}
 .sb-stage canvas{display:block;cursor:crosshair}
 .sb-foot{display:flex;justify-content:space-between;padding:0 16px 8px;font-size:10.5px;color:#5b6b68}
+
+/* ===== 独立系统：抑制宿主页面弹性滚动 ===== */
+html,body{overscroll-behavior:none;background:#000}
+#btnFS{font-size:13px;opacity:.85}
 
 </style>
 </head>
@@ -3464,6 +3476,113 @@ function initDesktop() {
 }
 
 window.addEventListener('DOMContentLoaded', initDesktop);
+
+</script>
+<script>
+/* ============ 独立系统模式（PWA 全屏 + 输入隔离） ============ */
+(function () {
+  const hasTouch = navigator.maxTouchPoints > 0;
+  const isStandalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  let asked = false;
+
+  function toastMsg(t, m, ic) {
+    try { toast(t, m, ic || 'info', 2800); } catch (e) { }
+  }
+
+  async function enterFS(silent) {
+    const el = document.documentElement;
+    try {
+      if (fsEl()) return true;
+      if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else throw new Error('unsupported');
+      if (!silent) toastMsg('独立模式', '已全屏，浏览器地址栏与系统栏已隐藏');
+      return true;
+    } catch (e) {
+      if (!silent) toastMsg('无法自动全屏', '请点任务栏右侧 ⛶，或在浏览器菜单选“添加到主屏幕”后从图标启动', 'info');
+      return false;
+    }
+  }
+
+  async function exitFS() {
+    try {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      toastMsg('已退出独立模式', '浏览器界面恢复显示', 'info');
+    } catch (e) { }
+  }
+
+  function toggleFS() { fsEl() ? exitFS() : enterFS(false); }
+  window.sysToggleFullscreen = toggleFS;
+
+  /* 手势与缩放隔离：只拦截会触发宿主系统手势的部分，不影响窗内滚动 */
+  document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+  document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+  document.addEventListener('touchmove', e => {
+    if (e.touches && e.touches.length > 1) e.preventDefault(); // 双指缩放交给桌面内部逻辑
+  }, { passive: false });
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey) e.preventDefault(); // 阻止浏览器整页缩放
+  }, { passive: false });
+
+  /* 独立窗口（PWA）下拦截一次返回手势，避免误退出；普通网页不拦截 */
+  if (isStandalone) {
+    try {
+      history.pushState({ sys: 1 }, '', location.href);
+      window.addEventListener('popstate', () => {
+        history.pushState({ sys: 1 }, '', location.href);
+        toastMsg('已拦截返回', '这是独立系统，退出请用开始菜单的电源按钮', 'shield');
+      });
+    } catch (e) { }
+  }
+
+  /* 登录完成后：触摸设备自动进全屏；桌面浏览器只提示一次 */
+  function hookUnlock() {
+    if (typeof window.unlock !== 'function' || window.unlock.__sys) return;
+    const raw = window.unlock;
+    const wrapped = function () {
+      const r = raw.apply(this, arguments);
+      if (!asked) {
+        asked = true;
+        setTimeout(() => {
+          if (hasTouch || isStandalone) enterFS(true);
+          else toastMsg('独立运行提示', '点任务栏 ⛶ 可全屏独立运行；手机/平板建议“添加到主屏幕”', 'info');
+        }, 1200);
+      }
+      return r;
+    };
+    wrapped.__sys = true;
+    window.unlock = wrapped;
+  }
+
+  /* 任务栏全屏按钮 */
+  function addTrayBtn() {
+    const tray = document.getElementById('tb-right');
+    if (!tray || document.getElementById('btnFS')) return;
+    const b = document.createElement('button');
+    b.className = 'tray-btn';
+    b.id = 'btnFS';
+    b.title = '独立全屏模式';
+    b.innerHTML = '<span style="font-size:13px;line-height:1">⛶</span>';
+    b.onclick = toggleFS;
+    const anchor = document.getElementById('btnNotif');
+    tray.insertBefore(b, anchor || null);
+    document.addEventListener('fullscreenchange', () => {
+      b.title = fsEl() ? '退出全屏' : '独立全屏模式';
+      b.style.opacity = fsEl() ? '1' : '.85';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    hookUnlock();
+    addTrayBtn();
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => { });
+    }
+  });
+  setTimeout(hookUnlock, 300);
+})();
 
 </script>
 </body>
