@@ -741,6 +741,56 @@ body.faded{filter:brightness(.6)}
   .mc-input textarea{height:46px}
   .mc-send{width:58px}
 }
+
+/* ===== APK 安装器 / 安卓云真机 ===== */
+.ak-root{height:100%;display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--panel-solid);overflow:auto}
+.ak-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ak-title{display:flex;align-items:center;gap:12px}
+.ak-title b{font-size:15px}
+.ak-title small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+.ak-drop{border:1.5px dashed var(--card-stroke);border-radius:10px;padding:28px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--sub);cursor:pointer;text-align:center;transition:.15s}
+.ak-drop.hot{border-color:var(--accent);background:rgba(0,120,212,.08)}
+.ak-drop b{font-size:13px;color:var(--text)}
+.ak-drop small{font-size:11px}
+.ak-list{display:flex;flex-direction:column;gap:8px}
+.ak-empty{font-size:12px;color:var(--sub);padding:18px;text-align:center;border:1px solid var(--card-stroke);border-radius:8px}
+.ak-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:1px solid var(--card-stroke);border-radius:8px}
+.ak-ric img,.ak-ric svg{width:44px;height:44px;border-radius:9px;display:block}
+.ak-rmeta{flex:1;min-width:0}
+.ak-rmeta b{font-size:13px;display:block}
+.ak-rmeta small{font-size:11px;color:var(--sub)}
+.ak-rbtn{display:flex;gap:8px;flex:0 0 auto}
+.ak-rbtn .btn{padding:5px 12px;font-size:12px}
+.ak-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--sub);line-height:1.7;border-top:1px solid var(--card-stroke);padding-top:10px}
+.ak-run{height:100%;display:flex;flex-direction:column;background:var(--panel-solid)}
+.ak-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--card-stroke);background:var(--card)}
+.ak-app{display:flex;align-items:center;gap:10px;min-width:0}
+.ak-app img,.ak-app .ak-ico{width:34px;height:34px;border-radius:8px}
+.ak-app b{font-size:13px;display:block}
+.ak-app small{font-size:10.5px;color:var(--sub)}
+.ak-acts{display:flex;gap:8px}
+.ak-acts .btn{padding:5px 12px;font-size:12px}
+.ak-view{flex:1;min-height:0;position:relative;background:#000}
+.ak-foot{padding:6px 14px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--card-stroke);display:flex;gap:6px;align-items:center;background:var(--card)}
+.ak-setup{height:100%;overflow:auto;padding:22px 24px;color:var(--text);background:linear-gradient(160deg,rgba(0,120,212,.05),transparent 60%)}
+.ak-setup h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ak-setup p{font-size:12.5px;color:var(--sub);line-height:1.8;margin-bottom:10px}
+.ak-setup ol{margin:0 0 14px 18px;font-size:12.5px;line-height:2;color:var(--text)}
+.ak-setup a{color:var(--accent)}
+.ak-setup code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(120,120,120,.18);padding:2px 5px;border-radius:4px}
+.ak-form{display:flex;gap:8px;margin-bottom:8px}
+.ak-form input{flex:1;min-width:0;height:34px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:0 10px;font-size:12px;outline:0}
+.ak-form input:focus{border-color:var(--accent)}
+.ak-form .btn{padding:0 14px}
+.ak-hint{font-size:11px;color:var(--sub);opacity:.85}
+@media (max-width:700px){
+  .ak-root{padding:12px;gap:10px}
+  .ak-head{flex-direction:column;align-items:flex-start}
+  .ak-row{flex-wrap:wrap}
+  .ak-rbtn{width:100%;justify-content:flex-end}
+  .ak-form{flex-direction:column}
+}
+
 /* ===== 希沃白板 ===== */
 .sb-root{height:100%;display:flex;width:100%;flex-direction:column;background:#eef3f2;overflow:hidden}
 .sb-bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--panel-solid);border-bottom:1px solid var(--card-stroke);flex-wrap:wrap}
@@ -950,6 +1000,7 @@ html,body{overscroll-behavior:none;background:#000}
 const I = (() => {
   const W = '#fff';
   const set = {
+    apk: `<svg viewBox="0 0 24 24"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="3" fill="#3ddc84"/><path d="M7.2 10.2h9.6v7.2H7.2z" fill="#0b3d24" opacity=".18"/><path d="M8 10h8M8.6 6.6l-1-1.8M15.4 6.6l1-1.8" stroke="#0b3d24" stroke-width="1.2"/><circle cx="9.4" cy="7.8" r=".9" fill="#0b3d24"/><circle cx="14.6" cy="7.8" r=".9" fill="#0b3d24"/><path d="M6.4 10.2h11.2v1.4H6.4z" fill="#0b3d24" opacity=".34"/></svg>`,
     start: `<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="13.1" y="2.5" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="2.5" y="13.1" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/><rect x="13.1" y="13.1" width="8.4" height="8.4" rx="1" fill="#4cc2ff"/></svg>`,
     search: `<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l5.2 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
     widgets: `<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.5" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="2.5" width="8.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="15.5" width="8.5" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="11" width="8.5" height="10.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`,
@@ -1673,14 +1724,16 @@ function buildDesktopIcons() {
     { n: '文件资源管理器', i: 'explorer', app: 'explorer' },
     { n: '应用中心', i: 'appcenter', app: 'appcenter' },
     { n: '我的文档', i: 'folder', loc: '文档' },
+    { n: 'APK 安装器', i: 'apk', app: 'apkinstaller' },
   ];
+  const apkItems = (typeof apkDeskItems === 'function' ? apkDeskItems() : []);
   const third = (typeof INSTALLED !== 'undefined' ? INSTALLED : []).map(id => {
     const c = (typeof CATALOG !== 'undefined' ? CATALOG : []).find(x => x.id === id);
     return c && c.app ? { n: c.name, i: c.icon, app: c.app } : null;
   }).filter(Boolean);
   const deskFiles = (typeof FILES !== 'undefined' && FILES['桌面'] ? FILES['桌面'] : []).filter(f => f.t !== 'shortcut')
     .map(f => ({ n: f.n, i: f.t === 'folder' ? 'folder' : f.t === 'img' ? 'img' : f.t === 'txt' ? 'txt' : 'file', file: f }));
-  deskItems = base.concat(third, deskFiles);
+  deskItems = base.concat(third, apkItems, deskFiles);
   $('#dt-icons').innerHTML = deskItems.map((it, i) => `<div class="dt-ico" data-i="${i}">${I(it.i, 44)}<span>${it.n}</span></div>`).join('');
   $$('#dt-icons .dt-ico').forEach((n, i) => {
     let lastTap = 0;
@@ -3476,6 +3529,231 @@ function initDesktop() {
 }
 
 window.addEventListener('DOMContentLoaded', initDesktop);
+
+</script>
+<script>
+/* ================= 安卓应用（APK）安装器 =================
+   浏览器不能执行 APK；这里做两件事：
+   1) 解析 APK 包（图标/名称/大小），在桌面生成图标；
+   2) 运行窗口内嵌「云端安卓真机」（Appetize 等）画面，以 PC 窗口方式操作真应用。
+*/
+const APK_KEY = 'win11.apk.v1';
+let APK_APPS = [];
+try { APK_APPS = JSON.parse(localStorage.getItem(APK_KEY) || '[]'); } catch (e) { APK_APPS = []; }
+if (!Array.isArray(APK_APPS)) APK_APPS = [];
+
+function saveApkApps() { try { localStorage.setItem(APK_KEY, JSON.stringify(APK_APPS)); } catch (e) { } }
+function apkDeskItems() {
+  return APK_APPS.map(a => ({ n: a.name, i: 'apk', app: 'apk:' + a.id }));
+}
+
+/* ---------- ZIP 解析 ---------- */
+async function zipEntries(buf) {
+  const dv = new DataView(buf);
+  let eocd = -1;
+  const min = Math.max(0, buf.byteLength - 70000);
+  for (let i = buf.byteLength - 22; i >= min; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('不是有效的 APK（缺少 ZIP 尾部）');
+  const cdOff = dv.getUint32(eocd + 16, true), total = dv.getUint16(eocd + 10, true);
+  const list = [];
+  let p = cdOff;
+  for (let k = 0; k < total; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const csize = dv.getUint32(p + 20, true), usize = dv.getUint32(p + 24, true);
+    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder('utf-8').decode(buf.slice(p + 46, p + 46 + nl));
+    list.push({ name, method, csize, usize, lho });
+    p += 46 + nl + el + cl;
+  }
+  return list;
+}
+async function zipRead(buf, e) {
+  const dv = new DataView(buf);
+  const nl = dv.getUint16(e.lho + 26, true), el = dv.getUint16(e.lho + 28, true);
+  const start = e.lho + 30 + nl + el;
+  const data = buf.slice(start, start + e.csize);
+  if (e.method === 0) return data;
+  if (typeof DecompressionStream === 'undefined') throw new Error('浏览器不支持解压');
+  const st = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return await new Response(st).arrayBuffer();
+}
+function bufToDataURL(buf, mime) {
+  let s = '';
+  const u8 = new Uint8Array(buf);
+  const step = 8192;
+  for (let i = 0; i < u8.length; i += step) s += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+  return 'data:' + mime + ';base64,' + btoa(s);
+}
+async function shrinkIcon(dataUrl, size) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      g.drawImage(im, 0, 0, size, size);
+      try { res(c.toDataURL('image/png')); } catch (e) { res(dataUrl); }
+    };
+    im.onerror = () => res(dataUrl);
+    im.src = dataUrl;
+  });
+}
+async function parseApk(file) {
+  const buf = await file.arrayBuffer();
+  const entries = await zipEntries(buf);
+  if (!entries.find(e => e.name === 'AndroidManifest.xml')) throw new Error('缺少 AndroidManifest.xml，可能不是 APK');
+  const icons = entries.filter(e => /^res\/(mipmap|drawable)[^/]*\/[^/]+\.(png|webp)$/i.test(e.name) && !e.name.endsWith('.9.png'));
+  icons.sort((a, b) => b.usize - a.usize);
+  let icon = '';
+  for (const e of icons.slice(0, 3)) {
+    try {
+      const data = await zipRead(buf, e);
+      const mime = /\.webp$/i.test(e.name) ? 'image/webp' : 'image/png';
+      icon = await shrinkIcon(bufToDataURL(data, mime), 96);
+      break;
+    } catch (err) { }
+  }
+  const name = file.name.replace(/\.(apk|apks|xapk|zip)$/i, '');
+  return { name, icon, size: file.size, entries: entries.length };
+}
+
+/* ---------- 运行窗口 ---------- */
+function apkFind(id) { return APK_APPS.find(a => a.id === id); }
+
+function apkRegister(a) {
+  APPS['apk:' + a.id] = {
+    name: a.name, icon: 'apk', w: isMobile() ? 0 : 1040, h: isMobile() ? 0 : 700,
+    mount: (body, W) => mountApkRun(body, W, a.id),
+  };
+}
+
+function mountApkRun(body, W, id) {
+  const a = apkFind(id);
+  if (!a) { body.innerHTML = '<div style="padding:20px">应用已被移除</div>'; return; }
+  const good = /^https:\/\/([\w.-]+\.)?appetize\.io\/embed\//i.test(a.embed || '') || /^https:\/\//i.test(a.embed || '');
+  body.innerHTML = `<div class="ak-run">
+    <div class="ak-top">
+      <div class="ak-app">${a.icon ? `<img src="${a.icon}" alt="">` : `<span class="ak-ico">${I('apk', 26)}</span>`}
+        <div><b>${a.name}</b><small>${a.embed ? '云端安卓真机 · 画面实时串流' : '已安装 · 等待接入安卓运行环境'}</small></div></div>
+      <div class="ak-acts"><button class="btn" id="akLink">${a.embed ? '更换链接' : '接入云真机'}</button>
+      <button class="btn" id="akOpen" ${a.embed ? '' : 'disabled'}>新窗口打开</button></div>
+    </div>
+    <div class="ak-view" id="akView"></div>
+    <div class="ak-foot">${I('info', 13)} APK 是安卓程序，浏览器不能本地执行；这里的画面来自云端 Android 真机，操作与真手机一致。</div>
+  </div>`;
+
+  const view = $('.ak-view', body);
+  function paint() {
+    const cur = apkFind(id);
+    if (cur.embed) {
+      view.innerHTML = `<iframe src="${cur.embed}" allow="fullscreen; clipboard-read; clipboard-write; autoplay" referrerpolicy="no-referrer" style="width:100%;height:100%;border:0;background:#000"></iframe>`;
+    } else {
+      view.innerHTML = `<div class="ak-setup">
+        <h3>${I('apk', 34)} 让「${cur.name}」真正跑起来</h3>
+        <p>这种方式会把 <b>APK 原始安装包</b>装进一台云端 Android 真机，画面实时串流进这个窗口，鼠标点击等于手指点击——不是模拟界面。</p>
+        <ol>
+          <li>打开 <a href="https://appetize.io/" target="_blank">appetize.io</a> 注册（免费额度：30 分钟/月，单次 3 分钟）。</li>
+          <li>在 <b>Upload</b> 里上传这个 APK 文件，得到一个 <b>Public key</b>。</li>
+          <li>把嵌入链接粘到下面，例如 <code>https://appetize.io/embed/&lt;publicKey&gt;?device=pixel7&osVersion=13.0&scale=75</code>。</li>
+        </ol>
+        <div class="ak-form"><input id="akUrl" placeholder="粘贴 https://appetize.io/embed/... 嵌入链接" value="${cur.embed || ''}">
+          <button class="btn pri" id="akSave">保存并运行</button></div>
+        <p class="ak-hint">也可以填红手指云手机网页版等任意可嵌入的 https 链接；若站点禁止 iframe，请用右上角「新窗口打开」。</p>
+      </div>`;
+      $('#akSave', body).onclick = () => {
+        const v = $('#akUrl', body).value.trim();
+        if (!/^https:\/\//i.test(v)) { toast('链接无效', '请填 https 开头的嵌入链接', 'info'); return; }
+        cur.embed = v; saveApkApps(); paint(); refreshHead(); toast('已接入', cur.name + ' 将在云端真机中运行', 'check', 2800);
+        if (!/appetize\.io\/embed\//i.test(v)) toast('提示', '部分站点禁止被嵌入，若白屏请用「新窗口打开」', 'info', 3200);
+      };
+    }
+    $('#akOpen', body).onclick = () => { const u = apkFind(id).embed; if (u) window.open(u, '_blank'); };
+    $('#akLink', body).onclick = () => {
+      const cur2 = apkFind(id);
+      cur2.embed = ''; saveApkApps(); paint(); refreshHead();
+    };
+    function refreshHead() {
+      const cur2 = apkFind(id);
+      $('.ak-app small', body).textContent = cur2.embed ? '云端安卓真机 · 画面实时串流' : '已安装 · 等待接入安卓运行环境';
+      $('#akLink', body).textContent = cur2.embed ? '更换链接' : '接入云真机';
+      $('#akOpen', body).disabled = !cur2.embed;
+    }
+  }
+  paint();
+}
+
+/* ---------- 安装器 ---------- */
+function mountApkInstaller(body, W) {
+  body.innerHTML = `<div class="ak-root">
+    <div class="ak-head"><div class="ak-title">${I('apk', 34)}<div><b>APK 安装器</b><small>把安卓安装包装进这台云电脑，以 PC 窗口运行</small></div></div>
+      <button class="btn pri" id="akPick">选择 APK 文件</button></div>
+    <div class="ak-drop" id="akDrop">${I('download', 30)}<b>拖入 .apk 文件，或点上面的按钮</b><small>解析图标与名称 → 生成桌面图标 → 接入云端真机后即可操作</small>
+      <input type="file" id="akFile" accept=".apk,.apks,.xapk,application/vnd.android.package-archive" style="display:none"></div>
+    <div class="ak-list" id="akList"></div>
+    <div class="ak-note">${I('info', 14)} <span>APK 无法在浏览器里本地执行。运行需要云端 Android 真机（Appetize / 红手指）或本机安卓模拟器；本安装器负责解析安装包、生成桌面图标，并把真机画面嵌入窗口。</span></div>
+  </div>`;
+
+  const list = $('#akList', body), fileInput = $('#akFile', body);
+  $('#akPick', body).onclick = () => fileInput.click();
+  fileInput.onchange = () => { if (fileInput.files[0]) doAdd(fileInput.files[0]); fileInput.value = ''; };
+  const drop = $('#akDrop', body);
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('hot'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('hot'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('hot');
+    const f = e.dataTransfer.files[0]; if (f) doAdd(f);
+  });
+
+  async function doAdd(file) {
+    if (!/\.(apk|apks|xapk|zip)$/i.test(file.name)) { toast('格式不支持', '请选择 .apk 安装包', 'info'); return; }
+    const tip = toast('正在解析', file.name, 'info', 60000);
+    try {
+      const meta = await parseApk(file);
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const app = { id, name: meta.name || '安卓应用', icon: meta.icon, bytes: meta.size, embed: '' };
+      APK_APPS.push(app); saveApkApps(); apkRegister(app);
+      tip.remove();
+      toast('已安装', app.name + ' 已生成桌面图标', 'check', 2800);
+      render(); if (window.buildDesktopIcons) buildDesktopIcons(); if (window.buildStart) buildStart();
+    } catch (err) {
+      tip.remove();
+      toast('解析失败', err.message || '文件可能损坏', 'info', 3200);
+    }
+  }
+
+  function render() {
+    if (!APK_APPS.length) { list.innerHTML = '<div class="ak-empty">还没有安装任何安卓应用</div>'; return; }
+    list.innerHTML = APK_APPS.map(a => `<div class="ak-row" data-id="${a.id}">
+      <div class="ak-ric">${a.icon ? `<img src="${a.icon}" alt="">` : I('apk', 34)}</div>
+      <div class="ak-rmeta"><b>${a.name}</b><small>${a.bytes >= 1048576 ? (a.bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(a.bytes / 1024)) + ' KB'} · ${a.embed ? '已接入云真机' : '未接入运行环境'}</small></div>
+      <div class="ak-rbtn"><button class="btn pri" data-run="${a.id}">运行</button><button class="btn" data-link="${a.id}">${a.embed ? '链接' : '接入'}</button><button class="btn ak-del" data-del="${a.id}">移除</button></div>
+    </div>`).join('');
+    $$('[data-run]', list).forEach(b => b.onclick = () => runApk(b.dataset.run));
+    $$('[data-link]', list).forEach(b => b.onclick = () => runApk(b.dataset.link));
+    $$('[data-del]', list).forEach(b => b.onclick = () => {
+      const a = apkFind(b.dataset.del);
+      dlg(W, '移除 ' + a.name, '桌面图标与配置会被删除，云端真机上的安装不受影响。', [
+        { label: '取消' },
+        { label: '移除', pri: true, run: () => {
+          APK_APPS = APK_APPS.filter(x => x.id !== b.dataset.del); saveApkApps();
+          delete APPS['apk:' + b.dataset.del];
+          render(); if (window.buildDesktopIcons) buildDesktopIcons(); if (window.buildStart) buildStart();
+        } }
+      ]);
+    });
+  }
+  render();
+}
+
+function runApk(id) { createWindow('apk:' + id, { title: (apkFind(id) || {}).name || '安卓应用' }); }
+
+/* ---------- 注册 ---------- */
+APK_APPS.forEach(apkRegister);
+APPS.apkinstaller = { name: 'APK 安装器', icon: 'apk', w: 940, h: 640, mount: mountApkInstaller };
 
 </script>
 <script>
