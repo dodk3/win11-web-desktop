@@ -81,6 +81,7 @@ body.nightlight #nightfilter{opacity:.22}
 .dt-ico{width:84px;height:88px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:auto;cursor:default;padding-top:6px}
 .dt-ico:hover{background:rgba(255,255,255,.12);outline:1px solid rgba(255,255,255,.18)}
 .dt-ico.sel{background:rgba(0,120,212,.25);outline:1px solid rgba(255,255,255,.4)}
+.dt-ico img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 .dt-ico span{font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);width:100%;text-align:center;line-height:1.22;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal}
 
 /* ================= 任务栏 ================= */
@@ -1794,6 +1795,8 @@ function buildDesktopIcons() {
     { n: '连接我的电脑', i: 'remote', app: 'remote' },
     { n: 'QQ音乐', i: 'music', app: 'qqmusic' },
     { n: '画板', i: 'seewo', app: 'paint' },
+    { n: '软件下载', i: 'download', app: 'downloads' },
+    { n: '安装包导入', i: 'file', app: 'exeimport' },
     { n: '此电脑', i: 'drive', loc: '此电脑' },
     { n: '回收站', i: 'recycle', loc: '回收站' },
     { n: 'Microsoft Edge', i: 'edge', app: 'edge' },
@@ -1805,14 +1808,15 @@ function buildDesktopIcons() {
   ];
   const apkItems = (typeof apkDeskItems === 'function' ? apkDeskItems() : []);
   const webItems = (typeof webDeskItems === 'function' ? webDeskItems() : []);
+  const exeItems = (typeof exeDeskItems === 'function' ? exeDeskItems() : []);
   const third = (typeof INSTALLED !== 'undefined' ? INSTALLED : []).map(id => {
     const c = (typeof CATALOG !== 'undefined' ? CATALOG : []).find(x => x.id === id);
     return c && c.app ? { n: c.name, i: c.icon, app: c.app } : null;
   }).filter(Boolean);
   const deskFiles = (typeof FILES !== 'undefined' && FILES['桌面'] ? FILES['桌面'] : []).filter(f => f.t !== 'shortcut')
     .map(f => ({ n: f.n, i: f.t === 'folder' ? 'folder' : f.t === 'img' ? 'img' : f.t === 'txt' ? 'txt' : 'file', file: f }));
-  deskItems = base.concat(third, apkItems, webItems, deskFiles);
-  $('#dt-icons').innerHTML = deskItems.map((it, i) => `<div class="dt-ico" data-i="${i}">${I(it.i, 44)}<span>${it.n}</span></div>`).join('');
+  deskItems = base.concat(third, apkItems, webItems, exeItems, deskFiles);
+  $('#dt-icons').innerHTML = deskItems.map((it, i) => `<div class="dt-ico" data-i="${i}">${it.img ? `<img src="${it.img}" alt="">` : I(it.i, 44)}<span>${it.n}</span></div>`).join('');
   $$('#dt-icons .dt-ico').forEach((n, i) => {
     let lastTap = 0;
     n.addEventListener('pointerdown', e => {
@@ -3567,6 +3571,372 @@ Object.assign(APPS, {
   paint: { name: '画板', icon: 'seewo', w: 1100, h: 720, mount: mountSeewo, single: true },
   qqmusic: { name: 'QQ音乐', icon: 'music', w: 1120, h: 720, mount: mountSite('https://y.qq.com/', 'QQ音乐') },
 });
+
+</script>
+<script>
+/* ================= Windows 安装包导入器 =================
+   真实解析 .exe/.msi：读 PE 头、资源表、版本信息，抽出安装包自带的高清图标，
+   生成桌面图标。浏览器不能安装 exe，所以点开只显示该安装包的真实信息。
+   不伪造安装、不伪造运行。
+*/
+const EXE_KEY = 'win11.exe.v1';
+let EXE_APPS = [];
+try { EXE_APPS = JSON.parse(localStorage.getItem(EXE_KEY) || '[]'); } catch (e) { EXE_APPS = []; }
+if (!Array.isArray(EXE_APPS)) EXE_APPS = [];
+function saveExeApps() { try { localStorage.setItem(EXE_KEY, JSON.stringify(EXE_APPS)); } catch (e) { } }
+function exeDeskItems() {
+  return EXE_APPS.map(a => ({ n: a.name, i: a.img ? 'file' : 'file', img: a.img, app: 'exe:' + a.id }));
+}
+function fmtSize(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+  return (n / 1073741824).toFixed(2) + ' GB';
+}
+
+/* ---------- PE 结构 ---------- */
+function parsePE(buf) {
+  const dv = new DataView(buf);
+  if (buf.byteLength < 64 || dv.getUint16(0, true) !== 0x5a4d) throw new Error('不是 Windows 可执行文件（缺少 MZ 头）');
+  const peOff = dv.getUint32(0x3c, true);
+  if (dv.getUint32(peOff, true) !== 0x00004550) throw new Error('不是有效的 PE 文件');
+  const machine = dv.getUint16(peOff + 4, true);
+  const nSec = dv.getUint16(peOff + 6, true);
+  const optSize = dv.getUint16(peOff + 20, true);
+  const optOff = peOff + 24;
+  const magic = dv.getUint16(optOff, true);
+  const ddOff = optOff + (magic === 0x20b ? 112 : 96);
+  const resRVA = dv.getUint32(ddOff + 16, true);
+  const resSize = dv.getUint32(ddOff + 20, true);
+  const secOff = optOff + optSize;
+  const secs = [];
+  for (let i = 0; i < nSec; i++) {
+    const o = secOff + i * 40;
+    if (o + 40 > buf.byteLength) break;
+    secs.push({
+      va: dv.getUint32(o + 12, true),
+      vsize: dv.getUint32(o + 8, true),
+      raw: dv.getUint32(o + 20, true),
+      rawSize: dv.getUint32(o + 16, true)
+    });
+  }
+  const rva2off = rva => {
+    for (const s of secs) {
+      const span = Math.max(s.vsize, s.rawSize);
+      if (rva >= s.va && rva < s.va + span) return rva - s.va + s.raw;
+    }
+    return -1;
+  };
+  return { dv, buf, machine, resRVA, resSize, rva2off };
+}
+
+function extractResources(pe) {
+  const out = [];
+  if (!pe.resRVA) return out;
+  const base = pe.rva2off(pe.resRVA);
+  if (base < 0) return out;
+  const { dv, buf } = pe;
+  const entries = off => {
+    const n = dv.getUint16(off + 12, true), ids = dv.getUint16(off + 14, true);
+    const arr = [];
+    for (let i = 0; i < n + ids; i++) {
+      const e = off + 16 + i * 8;
+      if (e + 8 > buf.byteLength) break;
+      const nameRaw = dv.getUint32(e, true), offRaw = dv.getUint32(e + 4, true);
+      arr.push({ id: nameRaw & 0x7fffffff, off: (offRaw & 0x7fffffff) + base, dir: (offRaw & 0x80000000) !== 0 });
+    }
+    return arr;
+  };
+  const walk = (off, depth, type, nameId) => {
+    for (const it of entries(off)) {
+      if (depth < 2) { if (it.dir) walk(it.off, depth + 1, depth === 0 ? it.id : type, depth === 1 ? it.id : nameId); }
+      else if (!it.dir) {
+        const rva = dv.getUint32(it.off, true), sz = dv.getUint32(it.off + 4, true);
+        const fo = pe.rva2off(rva);
+        if (fo >= 0 && sz > 0) out.push({ type, nameId, data: buf.slice(fo, fo + sz) });
+      }
+    }
+  };
+  walk(base, 0, 0, 0);
+  return out;
+}
+
+/* 从 GROUP_ICON 里挑最大的一枚，返回 dataURL */
+function iconFromRes(res) {
+  const groups = res.filter(r => r.type === 14);
+  const icons = res.filter(r => r.type === 3);
+  const map = {};
+  icons.forEach(i => { map[i.nameId] = i.data; });
+  let best = null;
+  groups.forEach(g => {
+    const dv = new DataView(g.data);
+    const count = dv.getUint16(4, true);
+    for (let i = 0; i < count; i++) {
+      const o = 6 + i * 14;
+      if (o + 14 > g.data.byteLength) break;
+      let w = dv.getUint8(o); if (w === 0) w = 256;
+      let h = dv.getUint8(o + 1); if (h === 0) h = 256;
+      const bytes = dv.getUint32(o + 8, true);
+      const id = dv.getUint16(o + 12, true);
+      const blob = map[id];
+      if (!blob) continue;
+      const score = w * h;
+      if (!best || score > best.score) best = { score, w, h, blob };
+    }
+  });
+  if (!best) return '';
+  const u8 = new Uint8Array(best.blob);
+  if (u8[0] === 0x89 && u8[1] === 0x50) return 'data:image/png;base64,' + b64(u8);
+  try {
+    return dibToDataURL(best.blob, best.w, best.h);
+  } catch (e) { return ''; }
+}
+function b64(u8) {
+  let s = '';
+  for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+  return btoa(s);
+}
+
+/* 非 PNG 的图标是 DIB（BITMAPINFOHEADER + 像素 + 掩码） */
+function dibToDataURL(buf, w, h) {
+  const dv = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+  const hdr = dv.getUint32(0, true);
+  const bw = dv.getInt32(4, true);
+  const bh = Math.abs(dv.getInt32(8, true)) / 2;
+  const bpp = dv.getUint16(14, true);
+  const W = bw || w, H = bh || h;
+  if (bpp !== 32 && bpp !== 24) return '';
+  const px = hdr + 40;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  const rowBytes = Math.ceil((W * bpp) / 32) * 4;
+  const maskOff = px + rowBytes * H;
+  for (let y = 0; y < H; y++) {
+    const sy = H - 1 - y;
+    for (let x = 0; x < W; x++) {
+      const so = px + sy * rowBytes + x * (bpp / 8);
+      const o = (y * W + x) * 4;
+      if (so + 3 > u8.length) continue;
+      img.data[o] = u8[so + 2]; img.data[o + 1] = u8[so + 1]; img.data[o + 2] = u8[so];
+      let a = 255;
+      if (bpp === 32) a = u8[so + 3];
+      else {
+        const mIdx = maskOff + sy * Math.ceil(W / 32) * 4 + (x >> 3);
+        if (mIdx < u8.length) a = (u8[mIdx] & (0x80 >> (x & 7))) ? 0 : 255;
+      }
+      img.data[o + 3] = a;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv.toDataURL('image/png');
+}
+
+/* 版本信息：VERSIONINFO 里是 UTF-16 的键值串 */
+function readVersion(res) {
+  const vs = res.find(r => r.type === 16);
+  if (!vs) return {};
+  const u8 = new Uint8Array(vs.data);
+  let str = '';
+  for (let i = 0; i + 1 < u8.length; i += 2) str += String.fromCharCode(u8[i] | (u8[i + 1] << 8));
+  // VERSIONINFO 里键值之间夹着长度/类型控制字符，先把控制字符统一成   再取第一段可打印内容
+  const clean = str.replace(/[\u0001-\u0008\u000b-\u001f]/g, '\u0000').replace(/\u0000+/g, '\u0000');
+  const val = key => {
+    const i = clean.indexOf(key + '\u0000');
+    if (i < 0) return '';
+    const rest = clean.slice(i + key.length + 1).split('\u0000').map(s => s.trim()).filter(Boolean);
+    return rest[0] || '';
+  };
+  return {
+    desc: val('FileDescription'),
+    product: val('ProductName'),
+    company: val('CompanyName'),
+    version: val('FileVersion') || val('ProductVersion')
+  };
+}
+
+function machineName(m) {
+  return ({ 0x14c: 'x86 (32 位)', 0x8664: 'x64 (64 位)', 0xaa64: 'ARM64', 0x1c0: 'ARM' })[m] || ('0x' + m.toString(16));
+}
+
+async function importExeFile(file) {
+  let buf = await file.arrayBuffer();
+  const info = { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), file: file.name, size: file.size, img: '', name: file.name.replace(/\.(exe|msi|msix)$/i, ''), ver: '', company: '', desc: '', arch: '', ok: false };
+  if (/\.msi$/i.test(file.name)) { info.err = 'MSI 安装包没有 PE 图标资源，只登记文件信息'; }
+  else {
+    try {
+      const pe = parsePE(buf);
+      info.arch = machineName(pe.machine);
+      const res = extractResources(pe);
+      const v = readVersion(res);
+      info.ver = v.version || ''; info.company = v.company || ''; info.desc = v.desc || '';
+      if (v.product) info.name = v.product;
+      else if (v.desc) info.name = v.desc;
+      const icon = iconFromRes(res);
+      if (icon) info.img = await shrinkIcon2(icon, 96);
+      info.ok = true;
+    } catch (e) { info.err = e.message; }
+  }
+  EXE_APPS.unshift(info);
+  saveExeApps();
+  registerExeApp(info);
+  return info;
+}
+
+function shrinkIcon2(url, size) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+        const c = cv.getContext('2d'); c.drawImage(im, 0, 0, size, size);
+        res(cv.toDataURL('image/png'));
+      } catch (e) { res(url); }
+    };
+    im.onerror = () => res(url);
+    im.src = url;
+  });
+}
+
+/* ---------- 界面 ---------- */
+function mountExeImport(body) {
+  body.innerHTML = `<div style="padding:18px;height:100%;overflow:auto;background:var(--bg);color:var(--text)">
+    <div id="xi-drop" style="border:2px dashed var(--card-stroke);border-radius:14px;padding:26px;text-align:center;background:var(--card)">
+      ${I('file', 42)}
+      <p style="margin:10px 0 4px;font-size:14px"><b>把 .exe 安装包拖进来</b>，自动解析图标和版本信息</p>
+      <p style="margin:0;font-size:12px;color:var(--text-2)">支持微信 / QQ / 网易云 / 希沃 等官方安装包；只导入到桌面，不会假装安装</p>
+      <div style="margin-top:14px"><button class="btn pri" id="xi-pick">选择文件</button></div>
+      <input type="file" id="xi-file" accept=".exe,.msi" multiple hidden>
+    </div>
+    <div id="xi-list" style="margin-top:16px"></div>
+  </div>`;
+
+  const list = $('#xi-list', body);
+  function paint() {
+    if (!EXE_APPS.length) { list.innerHTML = ''; return; }
+    list.innerHTML = EXE_APPS.map(a => `<div style="display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--card-stroke);border-radius:10px;background:var(--card);margin-bottom:8px">
+      ${a.img ? `<img src="${a.img}" style="width:40px;height:40px;object-fit:contain">` : `<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center">${I('file', 32)}</div>`}
+      <div style="flex:1;min-width:0">
+        <b style="font-size:13.5px">${a.name}</b>
+        <div style="font-size:11.5px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.file} · ${fmtSize(a.size)}${a.arch ? ' · ' + a.arch : ''}${a.err ? ' · ' + a.err : ''}</div>
+      </div>
+      <button class="btn" data-del="${a.id}">移除</button>
+    </div>`).join('');
+    $$('[data-del]', list).forEach(b => b.onclick = () => {
+      EXE_APPS = EXE_APPS.filter(a => a.id !== b.dataset.del); saveExeApps(); paint(); if (typeof buildDesktopIcons === 'function') buildDesktopIcons();
+    });
+  }
+
+  async function handle(files) {
+    for (const f of files) {
+      if (!/\.(exe|msi)$/i.test(f.name)) { toast('格式不符', f.name + ' 不是安装包', 'info'); continue; }
+      toast('正在解析', f.name, 'file', 2200);
+      const info = await importExeFile(f);
+      toast(info.ok ? '已导入桌面' : '已登记', info.name + (info.err ? '（' + info.err + '）' : ''), info.ok ? 'check' : 'info', 3000);
+    }
+    paint(); if (typeof buildDesktopIcons === 'function') buildDesktopIcons();
+  }
+
+  const drop = $('#xi-drop', body);
+  $('#xi-pick', body).onclick = () => $('#xi-file', body).click();
+  $('#xi-file', body).onchange = e => { handle([...e.target.files]); e.target.value = ''; };
+  ['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.style.borderColor = 'var(--accent)'; }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.style.borderColor = 'var(--card-stroke)'; }));
+  drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) handle([...e.dataTransfer.files]); });
+  paint();
+}
+
+function mountExeApp(id) {
+  return function (body) {
+    const a = EXE_APPS.find(x => x.id === id) || { name: '安装包', file: '', size: 0 };
+    body.innerHTML = `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;background:var(--bg);color:var(--text)">
+      ${a.img ? `<img src="${a.img}" style="width:96px;height:96px;object-fit:contain">` : I('file', 72)}
+      <h2 style="margin:16px 0 6px;font-size:20px">${a.name}</h2>
+      <div style="font-size:12.5px;color:var(--text-2);text-align:center;line-height:1.9">
+        ${a.file} · ${fmtSize(a.size)}${a.arch ? ' · ' + a.arch : ''}<br>
+        ${a.company ? a.company + '<br>' : ''}${a.ver ? '版本 ' + a.ver : ''}
+      </div>
+      <div style="max-width:520px;margin-top:18px;padding:14px 16px;border:1px solid var(--card-stroke);border-radius:10px;background:var(--card);font-size:13px;line-height:1.75;color:var(--sub)">
+        这是你导入的真实安装包。Windows 程序需要 Windows 内核才能运行，浏览器无法安装或执行它——所以这里不提供「安装」按钮。
+        要真正装机：把这台设备上的安装包拷到任意一台 Windows 电脑，或在「连接我的电脑」里进入你的 Windows 再运行。
+      </div>
+    </div>`;
+  };
+}
+
+function registerExeApp(a) {
+  APPS['exe:' + a.id] = { name: a.name, icon: 'file', w: 760, h: 560, mount: mountExeApp(a.id) };
+}
+APPS.exeimport = { name: '安装包导入', icon: 'file', w: 940, h: 640, mount: mountExeImport, single: true };
+EXE_APPS.forEach(registerExeApp);
+
+</script>
+<script>
+/* ================= 官方安装包下载中心 ================= */
+const DL_ITEMS = [
+  { name: '微信', icon: 'wechat', url: 'https://pc.weixin.qq.com/', host: 'pc.weixin.qq.com', note: 'Windows 版 · 官方站' },
+  { name: 'QQ', icon: 'qq', url: 'https://im.qq.com/pcqq', host: 'im.qq.com', note: 'Windows 版 · 官方站' },
+  { name: '网易云音乐', icon: 'netease', url: 'https://music.163.com/#/download', host: 'music.163.com', note: 'Windows 版 · 官方站' },
+  { name: 'QQ音乐', icon: 'music', url: 'https://y.qq.com/', host: 'y.qq.com', note: '客户端 · 官方站（站内点「客户端」）' },
+  { name: '希沃白板', icon: 'seewo', url: 'https://easinote.seewo.com/', host: 'easinote.seewo.com', note: 'Windows 版 · 官方站' },
+];
+
+function mountDownloads(body) {
+  body.innerHTML = `<div style="padding:18px;height:100%;overflow:auto;background:var(--bg);color:var(--text)">
+    <h2 style="margin:0 0 6px;font-size:19px">官方安装包</h2>
+    <p style="margin:0 0 16px;font-size:12.5px;color:var(--sub);line-height:1.75">
+      点「下载」会真的打开对应官网，由你设备的浏览器下载安装包（文件落在本机下载目录）。<br>
+      下完回到「安装包导入」把 .exe 拖进来，它会读出真实图标和版本号，放到桌面。
+    </p>
+    <div id="dl-list"></div>
+    <div style="margin-top:14px;display:flex;gap:10px">
+      <button class="btn pri" id="dlImport">打开安装包导入</button>
+      <button class="btn" id="dlFolder">我的下载文件夹</button>
+    </div>
+    <p style="margin-top:16px;font-size:12px;color:var(--text-2);line-height:1.8">
+      说明：这些是 Windows 安装包，下载能成功，但安装必须在 Windows 电脑上完成。网页桌面只负责把文件导进来、显示它的真图标。
+    </p>
+  </div>`;
+
+  $('#dl-list', body).innerHTML = DL_ITEMS.map((d, i) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--card-stroke);border-radius:12px;background:var(--card);margin-bottom:8px">
+    ${I(d.icon, 38)}
+    <div style="flex:1;min-width:0"><b style="font-size:14px">${d.name}</b>
+      <div style="font-size:11.5px;color:var(--text-2)">${d.note} · ${d.host}</div></div>
+    <button class="btn pri" data-dl="${i}">下载</button>
+    <button class="btn" data-open="${i}">预览官网</button>
+  </div>`).join('');
+
+  $$('[data-dl]', body).forEach(b => b.onclick = () => {
+    const d = DL_ITEMS[+b.dataset.dl];
+    const a = document.createElement('a');
+    a.href = d.url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('已打开官网', d.name + ' · 在页面里点「下载」即可', 'check', 3200);
+  });
+  $$('[data-open]', body).forEach(b => b.onclick = () => {
+    const d = DL_ITEMS[+b.dataset.open];
+    createWindow('webpreview', { title: d.name, state: { url: d.url } });
+  });
+  $('#dlImport', body).onclick = () => createWindow('exeimport');
+  $('#dlFolder', body).onclick = () => createWindow('explorer', { state: { loc: '下载' } });
+}
+
+function mountWebPreview(body, W) {
+  const url = (W.ctx.state && W.ctx.state.url) || 'https://www.bing.com/';
+  body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;background:var(--bg)">
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--card-stroke);font-size:12px;color:var(--sub)">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${url}</span>
+      <button class="btn" id="wpNew">新窗口打开</button></div>
+    <iframe src="${url}" style="flex:1;border:0;width:100%;background:#fff" allow="autoplay; fullscreen"></iframe>
+    <div style="padding:6px 10px;font-size:11.5px;color:var(--text-2)">若这里空白：该官网禁止被嵌入，点右上「新窗口打开」。</div>
+  </div>`;
+  $('#wpNew', body).onclick = () => window.open(url, '_blank');
+}
+
+APPS.downloads = { name: '软件下载', icon: 'download', w: 900, h: 660, mount: mountDownloads, single: true };
+APPS.webpreview = { name: '官网预览', icon: 'edge', w: 1120, h: 720, mount: mountWebPreview };
 
 </script>
 <script>
