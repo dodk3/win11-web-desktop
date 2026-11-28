@@ -3933,6 +3933,7 @@ function saveWebApps() { try { localStorage.setItem(WEB_KEY, JSON.stringify(WEB_
 function webDeskItems() { return WEB_APPS.map(a => ({ n: a.name, i: 'web', app: 'web:' + a.id })); }
 
 const WEB_PRESETS = [
+  { name: 'QQ音乐', url: 'https://y.qq.com/', note: '真实站点：歌单、排行榜、播放都可用（已实测）' },
   { name: '微信读书', url: 'https://weread.qq.com/', note: '真实站点，可扫码登录，书架与阅读可用' },
   { name: '微博', url: 'https://m.weibo.cn/', note: '真实站点的手机版，信息流可滑动' },
   { name: '百度', url: 'https://www.baidu.com/', note: '搜索框可用（宽屏下布局会挤）' },
