@@ -546,7 +546,7 @@ body.faded{filter:brightness(.6)}
 }
 
 /* ===== 应用中心 ===== */
-.ac-root{height:100%;display:flex;flex-direction:column;background:var(--panel-solid);overflow:hidden}
+.ac-root{height:100%;display:flex;width:100%;flex-direction:column;background:var(--panel-solid);overflow:hidden}
 .ac-top{display:flex;align-items:center;gap:14px;padding:16px 20px 10px}
 .ac-title{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .ac-title b{font-size:15px;display:block}
@@ -583,7 +583,7 @@ body.faded{filter:brightness(.6)}
 .ac-foot b{color:var(--text)}
 
 /* ===== 网易云音乐 ===== */
-.ne-root{height:100%;display:flex;background:#18181c;color:#e8e8ee;overflow:hidden}
+.ne-root{height:100%;display:flex;width:100%;background:#18181c;color:#e8e8ee;overflow:hidden}
 .ne-side{width:200px;flex:0 0 auto;background:#111114;border-right:1px solid #26262c;display:flex;flex-direction:column;padding:12px 0;overflow:hidden}
 .ne-logo{display:flex;align-items:center;gap:8px;padding:2px 14px 12px;font-size:13px}
 .ne-nav{padding:0 6px}
@@ -640,7 +640,7 @@ body.faded{filter:brightness(.6)}
 .ne-vbar i{display:block;height:100%;background:#8a8a98}
 
 /* ===== 豆包 ===== */
-.db-root{height:100%;display:flex;background:var(--panel-solid);overflow:hidden}
+.db-root{height:100%;display:flex;width:100%;background:var(--panel-solid);overflow:hidden}
 .db-side{width:196px;flex:0 0 auto;border-right:1px solid var(--card-stroke);display:flex;flex-direction:column;padding:12px;gap:10px;background:var(--card)}
 .db-logo{display:flex;align-items:center;gap:8px;font-size:13px;padding:2px 4px 6px}
 .db-new{height:32px;border-radius:8px;border:1px solid var(--card-stroke);background:transparent;color:var(--accent);font-size:12px;cursor:pointer}
@@ -683,6 +683,78 @@ body.faded{filter:brightness(.6)}
 }
 
 .ne-note{font-size:34px;color:#fff;opacity:.9;line-height:1;font-family:'Segoe UI Symbol',serif}
+
+/* ===== 微信 / QQ / 钉钉 ===== */
+.mc-root{height:100%;display:flex;width:100%;background:var(--panel-solid);overflow:hidden}
+.mc-side{width:236px;flex:0 0 auto;background:var(--card);border-right:1px solid var(--card-stroke);display:flex;flex-direction:column;overflow:hidden}
+.mc-me{display:flex;align-items:center;gap:9px;padding:14px 12px 10px}
+.mc-me b{font-size:12.5px;display:block}
+.mc-me small{font-size:10.5px;color:var(--sub)}
+.mc-av{width:30px;height:30px;border-radius:6px;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto;overflow:hidden}
+.mc-av.me{background:var(--accent)}
+.mc-tabs{display:flex;gap:12px;padding:0 14px 10px;font-size:11.5px;color:var(--sub);border-bottom:1px solid var(--card-stroke)}
+.mc-tabs span{cursor:pointer;padding-bottom:5px}
+.mc-tabs span.on{color:var(--text);font-weight:600;border-bottom:2px solid var(--mc)}
+.mc-list{flex:1;overflow:auto}
+.mc-c{display:flex;align-items:center;gap:9px;padding:9px 12px;cursor:pointer}
+.mc-c:hover{background:rgba(120,160,220,.08)}
+.mc-c.on{background:rgba(120,160,220,.14)}
+.mc-ctx{flex:1;min-width:0}
+.mc-ctx b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-ctx small{font-size:10.5px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-t{font-size:10px;color:var(--sub);flex:0 0 auto}
+.mc-foot{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--card-stroke);display:flex;gap:5px;align-items:center}
+.mc-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.mc-title{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--card-stroke)}
+.mc-tname{font-size:13px}
+.mc-tsub{font-size:10.5px;color:var(--sub)}
+.mc-icons{margin-left:auto;display:flex;gap:12px;color:var(--sub)}
+.mc-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mc-msg{display:flex;gap:8px;max-width:80%}
+.mc-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.mc-bub{padding:9px 12px;border-radius:8px;background:var(--card);border:1px solid var(--card-stroke);font-size:12.5px;line-height:1.65;word-break:break-word}
+.mc-msg.me .mc-bub{background:var(--mc);color:#fff;border-color:transparent}
+.mc-input{display:flex;gap:8px;padding:10px 14px 4px;border-top:1px solid var(--card-stroke)}
+.mc-input textarea{flex:1;resize:none;height:58px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);padding:7px 9px;font-size:12.5px;outline:0;font-family:inherit}
+.mc-send{width:72px;border-radius:6px;border:0;background:var(--mc);color:#fff;font-size:12.5px;cursor:pointer}
+.mc-send:hover{filter:brightness(1.06)}
+
+@media (max-width:700px){
+  .mc-side{width:64px}
+  .mc-me{flex-direction:column;gap:4px;padding:8px 0 6px}
+  .mc-me>div{display:none}
+  .mc-tabs,.mc-foot,.mc-ctx,.mc-t{display:none}
+  .mc-c{padding:6px 4px;justify-content:center}
+  .mc-title{padding:8px 10px}
+  .mc-tsub{display:none}
+  .mc-msgs{padding:10px;gap:8px}
+  .mc-msg{max-width:92%}
+  .mc-input{padding:8px 8px 4px}
+  .mc-input textarea{height:46px}
+  .mc-send{width:58px}
+}
+/* ===== 希沃白板 ===== */
+.sb-root{height:100%;display:flex;width:100%;flex-direction:column;background:#eef3f2;overflow:hidden}
+.sb-bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--panel-solid);border-bottom:1px solid var(--card-stroke);flex-wrap:wrap}
+.sb-title{display:flex;align-items:center;gap:8px}
+.sb-title b{font-size:13px}
+.sb-title span{font-size:10.5px;color:var(--sub)}
+.sb-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.sb-t{display:flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--card-stroke);background:var(--card);color:var(--text);font-size:11.5px;cursor:pointer}
+.sb-t.on{background:var(--accent);color:#fff;border-color:transparent}
+.sb-t.pri{background:#0aa06e;color:#fff;border-color:transparent}
+.sb-colors{display:flex;gap:5px}
+.sb-colors i{width:18px;height:18px;border-radius:50%;cursor:pointer;display:block;border:2px solid transparent}
+.sb-colors i.on{border-color:var(--text);transform:scale(1.1)}
+.sb-sizes{display:flex;align-items:center;gap:6px;padding:0 4px}
+.sb-sizes i{display:block;border-radius:50%;background:var(--text);opacity:.45;cursor:pointer}
+.sb-sizes i[data-s="2"]{width:7px;height:7px}
+.sb-sizes i[data-s="5"]{width:9px;height:9px}
+.sb-sizes i[data-s="12"]{width:12px;height:12px}
+.sb-sizes i.on{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.sb-stage{flex:1;position:relative;margin:12px;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;touch-action:none}
+.sb-stage canvas{display:block;cursor:crosshair}
+.sb-foot{display:flex;justify-content:space-between;padding:0 16px 8px;font-size:10.5px;color:#5b6b68}
 
 </style>
 </head>
@@ -937,6 +1009,8 @@ const I = (() => {
     wps: `<svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="3.6" fill="#e2231a"/><text x="12" y="16.2" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">W</text></svg>`,
     chrome: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 2a10 10 0 00-8.6 5h9.9a4.4 4.4 0 013.3 1.5L20.6 4A9.9 9.9 0 0012 2z" fill="#ea4335"/><path d="M2 12a10 10 0 004.9 8.6l4.9-8.5a4.4 4.4 0 01-2-3.7z" fill="#34a853"/><path d="M12 22a10 10 0 008.6-5l-4.9-8.5a4.4 4.4 0 01-3.4 2z" fill="#fbbc05"/><circle cx="12" cy="12" r="4.2" fill="#4285f4"/></svg>`,
     appcenter: `<svg viewBox="0 0 24 24"><path d="M4 7.5h16l1.2 12.4c.1 1-.7 1.9-1.7 1.9H4.5c-1 0-1.8-.9-1.7-1.9z" fill="#0f6cbd"/><path d="M8.2 8V6a3.8 3.8 0 017.6 0v2" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M12 11v6M9 14l3 3 3-3" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`,
+    dingtalk: `<svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5" fill="#1e7cf0"/><path d="M6.8 8.2h10.4M6.8 12h6.6" stroke="#fff" stroke-width="1.4" opacity=".85"/><text x="12" y="17.4" font-size="7.4" font-weight="700" text-anchor="middle" fill="#fff" font-family="'Noto Sans SC',sans-serif">钉钉</text></svg>`,
+    seewo: `<svg viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5" fill="#0aa06e"/><rect x="5.4" y="6.6" width="13.2" height="9.4" rx="1.4" fill="#fff"/><path d="M8 13.4l2.2-3 1.9 2.2 1.6-1.8 2.3 2.6" stroke="#0aa06e" stroke-width="1.5" fill="none"/><path d="M10.4 18.2h3.2" stroke="#fff" stroke-width="1.5"/></svg>`,
   };
   return (name, size = 24) => {
     const s = set[name] || set.file;
@@ -1297,6 +1371,7 @@ function closeWin(W) {
   W.el.style.transform = 'scale(.97)';
   setTimeout(() => W.el.remove(), 150);
   winState.delete(W.id);
+  if (W.ctx.cleanup) { try { W.ctx.cleanup(); } catch (e) {} }
   if (W.app.onClose) { try { W.app.onClose(W); } catch (e) {} }
   syncTaskbar();
   SFX.close();
@@ -1988,7 +2063,7 @@ function mountExplorer(body, W) {
       return;
     }
     if (f.t === 'txt') { createWindow('notepad', { title: f.n, state: { text: f.text ?? '' } }); return; }
-    if (f.t === 'img') { createWindow('photos', { title: f.n, state: { grad: f.grad } }); return; }
+    if (f.t === 'img') { createWindow('photos', { title: f.n, state: { grad: f.grad, data: f.data } }); return; }
     if (f.t === 'exe') { createWindow(f.n.includes('calc') ? 'calc' : f.n.includes('notepad') ? 'notepad' : 'edge', { title: f.n.includes('msedge') ? 'Microsoft Edge' : f.n }); return; }
     if (f.t === 'zip' || f.t === 'doc' || f.t === 'mp3' || f.t === 'mp4') {
       if (f.t === 'mp3') { createWindow('media', { title: f.n, state: { name: f.n } }); return; }
@@ -2441,23 +2516,25 @@ const PHOTOS = [
   { n: '桌面截图.png', g: 'linear-gradient(135deg,#0b3b52,#1c6b63)' },
 ];
 function mountPhotos(body, W) {
+  const all = PHOTOS.concat((typeof FILES !== 'undefined' && FILES['图片'] ? FILES['图片'] : []).filter(f => f.data).map(f => ({ n: f.n, data: f.data })));
   body.innerHTML = `<div class="ph-root">
-    <div class="ph-bar"><b>照片</b><span style="color:var(--sub);font-size:11.5px">2026 年 11 月 · ${PHOTOS.length} 个项目</span><span style="margin-left:auto;color:var(--sub);font-size:11.5px">收藏</span></div>
+    <div class="ph-bar"><b>照片</b><span style="color:var(--sub);font-size:11.5px">2026 年 11 月 · ${all.length} 个项目</span><span style="margin-left:auto;color:var(--sub);font-size:11.5px">收藏</span></div>
     <div class="ph-grid"></div>
     <div class="ph-view"><div class="pv" style="max-width:100%;max-height:82%;width:70%;aspect-ratio:16/10;border-radius:6px"></div><div class="pn" style="font-size:12px;color:var(--sub)"></div><button class="btn pback">返回相册</button></div>
   </div>`;
   const grid = $('.ph-grid', body), view = $('.ph-view', body);
-  grid.innerHTML = PHOTOS.map((p, i) => `<div class="ph-item" data-i="${i}" style="background:${p.g}"></div>`).join('');
+  grid.innerHTML = all.map((p, i) => `<div class="ph-item" data-i="${i}" style="${p.data ? `background-image:url(${p.data});background-size:cover;background-position:center` : 'background:' + p.g}"></div>`).join('');
   $$('.ph-item', grid).forEach(n => n.onclick = () => {
-    const p = PHOTOS[+n.dataset.i];
+    const p = all[+n.dataset.i];
     grid.classList.add('hide'); view.classList.add('on');
-    $('.pv', view).style.background = p.g;
+    const pv = $('.pv', view);
+    pv.style.background = p.data ? `url(${p.data}) center/contain no-repeat` : p.g;
     $('.pn', view).textContent = p.n + ' · 2026/11/28';
   });
   $('.pback', body).onclick = () => { grid.classList.remove('hide'); view.classList.remove('on'); };
-  if (W.ctx.state.grad) setTimeout(() => {
+  if (W.ctx.state.grad || W.ctx.state.data) setTimeout(() => {
     grid.classList.add('hide'); view.classList.add('on');
-    $('.pv', view).style.background = W.ctx.state.grad;
+    $('.pv', view).style.background = W.ctx.state.data ? `url(${W.ctx.state.data}) center/contain no-repeat` : W.ctx.state.grad;
     $('.pn', view).textContent = W.title;
   }, 20);
 }
@@ -2811,6 +2888,8 @@ const INSTALL_KEY = 'win11.installed.v1';
 let INSTALLED = [];
 try { INSTALLED = JSON.parse(localStorage.getItem(INSTALL_KEY) || '[]'); } catch (e) { INSTALLED = []; }
 if (!Array.isArray(INSTALLED)) INSTALLED = [];
+const DEFAULT_APPS = ['wechat', 'qq', 'dingtalk', 'seewo', 'netease', 'doubao'];
+try { if (localStorage.getItem(INSTALL_KEY) === null) INSTALLED = DEFAULT_APPS.slice(); } catch (e) { INSTALLED = DEFAULT_APPS.slice(); }
 function saveInstalled() { try { localStorage.setItem(INSTALL_KEY, JSON.stringify(INSTALLED)); } catch (e) { } }
 
 const CATALOG = [
@@ -2827,12 +2906,22 @@ const CATALOG = [
   {
     id: 'wechat', name: '微信', vendor: '腾讯', size: '260 MB', ver: '4.0.3', cat: '社交',
     desc: 'Windows 桌面版微信，聊天、文件传输、朋友圈。', dl: 'https://pc.weixin.qq.com/',
-    app: null, icon: 'wechat', tags: ['社交', '聊天']
+    app: 'wechat', icon: 'wechat', tags: ['社交', '聊天']
   },
   {
     id: 'qq', name: 'QQ', vendor: '腾讯', size: '310 MB', ver: '9.9.19', cat: '社交',
     desc: 'QQ Windows 版，群聊、文件、远程协助。', dl: 'https://im.qq.com/pcqq',
-    app: null, icon: 'qq', tags: ['社交']
+    app: 'qq', icon: 'qq', tags: ['社交']
+  },
+  {
+    id: 'dingtalk', name: '钉钉', vendor: '阿里巴巴', size: '240 MB', ver: '7.6.1', cat: '办公',
+    desc: '企业办公平台：聊天、考勤、审批、在线文档、视频会议。', dl: 'https://www.dingtalk.com/',
+    app: 'dingtalk', icon: 'dingtalk', tags: ['办公', '沟通']
+  },
+  {
+    id: 'seewo', name: '希沃白板', vendor: '希沃', size: '310 MB', ver: '5.2.4', cat: '工具',
+    desc: '互动白板与课件工具，手写、图形、课堂活动。', dl: 'https://easinote.seewo.com/',
+    app: 'seewo', icon: 'seewo', tags: ['白板', '教学']
   },
   {
     id: 'wps', name: 'WPS Office', vendor: '金山办公', size: '220 MB', ver: '12.1', cat: '办公',
@@ -3106,10 +3195,191 @@ function mountDoubao(body, W) {
   render();
 }
 
+
+/* ---------------- 微信 / QQ / 钉钉 ---------------- */
+const MESSENGERS = {
+  wechat: {
+    name: '微信', icon: 'wechat', accent: '#07c160', sub: 'Windows 桌面版',
+    contacts: [
+      { n: '郑婷予', m: '最后那条看到了吗', t: '20:41' },
+      { n: '梅晓慧', m: '[图片]', t: '19:02' },
+      { n: '文件传输助手', m: '英语听力笔记.docx', t: '昨天' },
+      { n: '高二三班群(47)', m: '李加昌：明天交作业', t: '昨天' },
+    ],
+    init: [ { r: 'ai', t: '在吗？刚看完晚自习的卷子。' }, { r: 'me', t: '在。数学最后一道你写出来了吗？' }, { r: 'ai', t: '卡在第二问，导数构造那一步。明天早读对一下？' } ],
+  },
+  qq: {
+    name: 'QQ', icon: 'qq', accent: '#12b7f5', sub: 'QQ NT · Windows',
+    contacts: [
+      { n: '六横中学·高二三班', m: '群文件：六校联盟听力.zip', t: '21:10' },
+      { n: '鲸鲸', m: '在听歌', t: '20:05' },
+      { n: '我的电脑', m: '已连接', t: '昨天' },
+      { n: '王者荣耀开黑群', m: '缺一个，来不来', t: '昨天' },
+    ],
+    init: [ { r: 'ai', t: '开黑吗？缺一个打野。' }, { r: 'me', t: '等会儿，先写完作业。' }, { r: 'ai', t: '行，十点上线，别放鸽子。' } ],
+  },
+  dingtalk: {
+    name: '钉钉', icon: 'dingtalk', accent: '#1e7cf0', sub: '阿里巴巴 · 组织在线',
+    contacts: [
+      { n: '高二三班家校群', m: '王培舟：周五家长会', t: '18:20' },
+      { n: '李加昌', m: '作业提交提醒', t: '17:40' },
+      { n: '希沃白板课件', m: '屈原列传.pptx', t: '昨天' },
+      { n: '钉钉小秘书', m: '今日待办 3 项', t: '昨天' },
+    ],
+    init: [ { r: 'ai', t: '【作业提醒】语文《屈原列传》背诵，今晚 22:00 截止提交。' }, { r: 'me', t: '收到，马上交。' }, { r: 'ai', t: '好的，提交后记得在班级群接龙。' } ],
+  },
+};
+
+function msReply(id, q) {
+  const s = q.toLowerCase();
+  if (/在吗|你好|hi/.test(s)) return '在的，刚忙完。';
+  if (/作业|数学|卷子|导数/.test(s)) return '数学那道我拍了照片，等下发你。先把前两问写了，第三问一起看。';
+  if (/听力|英语/.test(s)) return '听力文件我传群里了，先盲听一遍再对照文本。';
+  if (/开黑|游戏|王者/.test(s)) return '十点上线，我打野，你走中。';
+  if (/家长会|通知|提交/.test(s)) return '收到，我这边登记一下，晚点统一回复。';
+  return id === 'dingtalk' ? '收到，已记录。' : '嗯嗯，看到了。';
+}
+
+function mountMessenger(id) {
+  return function (body, W) {
+    const cfg = MESSENGERS[id];
+    const st = W.ctx.state;
+    let cur = st.ci || 0;
+    if (!W.ctx.threads) {
+      W.ctx.threads = {};
+      W.ctx.threads[0] = cfg.init.slice();
+    }
+    const thread = i => {
+      if (!W.ctx.threads[i]) W.ctx.threads[i] = [{ r: 'ai', t: '（演示会话）这里还没有消息，发一句试试。' }];
+      return W.ctx.threads[i];
+    };
+    body.innerHTML = `<div class="mc-root" style="--mc:${cfg.accent}">
+      <div class="mc-side">
+        <div class="mc-me"><div class="mc-av me">蒋</div><div><b>蒋承谕</b><small>在线</small></div></div>
+        <div class="mc-tabs"><span class="on">聊天</span><span>通讯录</span><span>收藏</span></div>
+        <div class="mc-list"></div>
+        <div class="mc-foot">${I('info', 13)} 演示界面 · 真实聊天需登录客户端</div>
+      </div>
+      <div class="mc-main">
+        <div class="mc-title"><b class="mc-tname"></b><span class="mc-tsub">${cfg.sub}</span>
+          <span class="mc-icons">${I('search', 16)}${I('plus', 16)}</span></div>
+        <div class="mc-msgs"></div>
+        <div class="mc-input"><textarea placeholder="输入消息，Enter 发送"></textarea><button class="mc-send">发送</button></div>
+      </div>
+    </div>`;
+
+    const list = $('.mc-list', body), box = $('.mc-msgs', body), ta = $('.mc-input textarea', body);
+    list.innerHTML = cfg.contacts.map((c, i) => `<div class="mc-c${i === cur ? ' on' : ''}" data-i="${i}">
+        <div class="mc-av">${c.n.slice(0, 1)}</div>
+        <div class="mc-ctx"><b>${c.n}</b><small>${c.m}</small></div><span class="mc-t">${c.t}</span></div>`).join('');
+    $$('.mc-c', list).forEach(n => n.onclick = () => { cur = +n.dataset.i; $$('.mc-c', list).forEach(x => x.classList.toggle('on', x === n)); paint(); });
+    $$('.mc-tabs span', body).forEach(s => s.onclick = () => { $$('.mc-tabs span', body).forEach(x => x.classList.toggle('on', x === s)); toast(cfg.name, '演示环境仅提供聊天页', 'info', 2000); });
+
+    function paint() {
+      const c = cfg.contacts[cur];
+      $('.mc-tname', body).textContent = c.n;
+      box.innerHTML = thread(cur).map(m => `<div class="mc-msg ${m.r}"><div class="mc-av${m.r === 'me' ? ' me' : ''}">${m.r === 'me' ? '蒋' : c.n.slice(0, 1)}</div><div class="mc-bub">${m.t.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</div></div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function send() {
+      const v = ta.value.trim(); if (!v) return;
+      thread(cur).push({ r: 'me', t: v }); ta.value = ''; paint();
+      setTimeout(() => { thread(cur).push({ r: 'ai', t: msReply(id, v) }); paint(); }, 550);
+    }
+    $('.mc-send', body).onclick = send;
+    ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+    paint();
+  };
+}
+
+/* ---------------- 希沃白板 ---------------- */
+function mountSeewo(body, W) {
+  body.innerHTML = `<div class="sb-root">
+    <div class="sb-bar">
+      <div class="sb-title">${I('seewo', 22)}<b>希沃白板</b><span>桌面演示版</span></div>
+      <div class="sb-tools">
+        <button class="sb-t on" data-tool="pen">${I('notepad', 16)} 画笔</button>
+        <button class="sb-t" data-tool="eraser">${I('trash', 16)} 橡皮</button>
+        <div class="sb-colors"></div>
+        <div class="sb-sizes"><i data-s="2"></i><i data-s="5" class="on"></i><i data-s="12"></i></div>
+        <button class="sb-t" id="sbUndo">撤销</button>
+        <button class="sb-t" id="sbClear">清空</button>
+        <button class="sb-t pri" id="sbSave">保存到图片</button>
+      </div>
+    </div>
+    <div class="sb-stage"><canvas></canvas></div>
+    <div class="sb-foot"><span class="sb-tip">按住鼠标或手指书写 · 支持撤销与导出 PNG</span><span class="sb-count">0 笔</span></div>
+  </div>`;
+
+  const stage = $('.sb-stage', body), cv = $('canvas', body), ctx = cv.getContext('2d');
+  let strokes = [], curStroke = null, color = '#0aa06e', size = 5, tool = 'pen';
+  const colors = ['#0aa06e', '#111111', '#e60012', '#1e7cf0', '#f5a623', '#8b5cf6'];
+  $('.sb-colors', body).innerHTML = colors.map((c, i) => `<i data-c="${c}" class="${i === 0 ? 'on' : ''}" style="background:${c}"></i>`).join('');
+  $$('.sb-colors i', body).forEach(i => i.onclick = () => { color = i.dataset.c; $$('.sb-colors i', body).forEach(x => x.classList.toggle('on', x === i)); });
+  $$('.sb-sizes i', body).forEach(i => i.onclick = () => { size = +i.dataset.s; $$('.sb-sizes i', body).forEach(x => x.classList.toggle('on', x === i)); });
+  $$('.sb-t[data-tool]', body).forEach(b => b.onclick = () => {
+    tool = b.dataset.tool; $$('.sb-t[data-tool]', body).forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const img = cv.width ? ctx.getImageData(0, 0, cv.width, cv.height) : null;
+    cv.width = Math.max(1, Math.round(r.width * dpr));
+    cv.height = Math.max(1, Math.round(r.height * dpr));
+    cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    redraw();
+  }
+  function redraw() {
+    const r = stage.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    strokes.forEach(s => drawStroke(s));
+    $('.sb-count', body).textContent = strokes.length + ' 笔';
+  }
+  function drawStroke(s) {
+    ctx.save();
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.size;
+    ctx.beginPath();
+    s.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + .1, s.pts[0][1] + .1);
+    ctx.stroke(); ctx.restore();
+  }
+  let drawing = false;
+  const pos = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('.sb-bar')) return;
+    drawing = true; try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    curStroke = { color: tool === 'eraser' ? '#ffffff' : color, size: tool === 'eraser' ? size * 4 : size, pts: [pos(e)] };
+    strokes.push(curStroke); redraw();
+  });
+  stage.addEventListener('pointermove', e => { if (!drawing || !curStroke) return; curStroke.pts.push(pos(e)); redraw(); });
+  stage.addEventListener('pointerup', () => { drawing = false; curStroke = null; });
+  stage.addEventListener('pointercancel', () => { drawing = false; curStroke = null; });
+  $('#sbUndo', body).onclick = () => { strokes.pop(); redraw(); };
+  $('#sbClear', body).onclick = () => { strokes = []; redraw(); toast('白板', '已清空', 'trash', 1600); };
+  $('#sbSave', body).onclick = () => {
+    const url = cv.toDataURL('image/png');
+    const name = `希沃白板 ${new Date().toLocaleTimeString('zh-CN', { hour12: false }).replace(/:/g, '')}.png`;
+    if (typeof FILES !== 'undefined') FILES['图片'].push({ n: name, t: 'img', size: Math.round(url.length / 1024) + ' KB', date: '刚刚', data: url });
+    toast('已保存', name + ' 已存入「图片」文件夹', 'check', 3000);
+  };
+  resize();
+  setTimeout(resize, 120);
+  let ro = null;
+  if (window.ResizeObserver) { ro = new ResizeObserver(() => resize()); ro.observe(stage); }
+  W.ctx.cleanup = () => { if (ro) ro.disconnect(); };
+}
+
 Object.assign(APPS, {
   appcenter: { name: '应用中心', icon: 'appcenter', w: 1060, h: 720, mount: mountAppCenter, single: true },
   netease: { name: '网易云音乐', icon: 'netease', w: 1080, h: 700, mount: mountNetease, single: true },
   doubao: { name: '豆包', icon: 'doubao', w: 980, h: 680, mount: mountDoubao, single: true },
+  wechat: { name: '微信', icon: 'wechat', w: 1000, h: 660, mount: mountMessenger('wechat'), single: true },
+  qq: { name: 'QQ', icon: 'qq', w: 1000, h: 660, mount: mountMessenger('qq'), single: true },
+  dingtalk: { name: '钉钉', icon: 'dingtalk', w: 1040, h: 680, mount: mountMessenger('dingtalk'), single: true },
+  seewo: { name: '希沃白板', icon: 'seewo', w: 1100, h: 720, mount: mountSeewo, single: true },
 });
 
 </script>
